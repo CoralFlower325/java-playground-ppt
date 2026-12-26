@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Playground · PPT 版</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="rail-btn" id="nav-toggle" title="展开或收起目录" aria-label="目录">☰</button>
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">Java Playground · PPT</span>
+          <span class="brand-sub">课件示例与练习</span>
+        </div>
+      </div>
+
+      <span id="jdk-badge" class="jdk-badge loading" title="检测本机 JDK 环境">
+        <span class="status-dot"></span>
+        <span id="jdk-badge-text">检测 JDK 中...</span>
+      </span>
+    </div>
+
+    <div class="run-actions" role="group" aria-label="运行控制">
+        <button id="btn-run" class="btn btn-run" title="保存并编译运行">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>运行</span>
+          <kbd id="kbd-run" class="kbd-hint">Ctrl+↵</kbd>
+        </button>
+
+        <button id="btn-stop" class="btn btn-stop" disabled title="强制停止运行中的程序">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+          </svg>
+          <span>停止</span>
+        </button>
+    </div>
+
+    <div class="topbar-center">
+      <div class="run-toolbar">
+        <label class="control-group" title="编译范围：当前文件夹会联合编译同目录/同包下所有 .java 文件">
+          <span class="control-label">编译</span>
+          <select id="scope-select" class="select-input">
+            <option value="folder">当前文件夹</option>
+            <option value="file">仅当前文件</option>
+          </select>
+        </label>
+
+        <div class="toolbar-divider"></div>
+
+        <label class="control-group" title="自动识别的 main 入口类">
+          <span class="control-label">入口</span>
+          <select id="main-select" class="select-input main-select">
+            <option value="">自动识别</option>
+          </select>
+        </label>
+
+      </div>
+    </div>
+    <button class="tool-chip" id="args" title="编译范围、运行入口和命令行参数">参数</button>
+    <div class="topbar-right">
+      <button id="btn-ai-settings" type="button" class="btn btn-ghost" aria-haspopup="dialog">AI 设置</button>
+      <button id="btn-help" class="btn btn-ghost" title="快捷键与新手使用指引">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>上手指南</span>
+      </button>
+      <button id="btn-fullscreen" class="btn btn-ghost" title="整页全屏 / 退出全屏">
+        <span id="fullscreen-icon" aria-hidden="true"></span>
+        <span id="fullscreen-label">全屏</span>
+      </button>
+      <button id="btn-theme" class="btn btn-ghost" title="切换亮色 / 暗色主题">
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">亮色</span>
+      </button>
+    </div>
+    <button class="rail-btn" id="more" title="更多设置">•••</button>
+    <button class="rail-btn" id="dock-toggle" title="讲解、运行与 AI" aria-label="右侧面板">◫</button>
+  </header>
+  <main class="workbench">
+    <!-- Left Sidebar: PPT Chapters & File Explorer -->
+    <aside id="pane-sidebar" class="pane sidebar">
+      <div class="sidebar-tabs" role="tablist">
+        <button id="tab-ppt" class="sidebar-tab active" role="tab" aria-selected="true" title="按教师 PPT 章节浏览全部代码示例与讲解">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>PPT示例</span>
+        </button>
+        <button id="tab-files" class="sidebar-tab" role="tab" aria-selected="false" title="本地工作区文件树">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>文件</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: Teacher PPT Examples by Chapter -->
+      <div id="view-ppt" class="sidebar-view">
+        <div class="search-bar-wrap">
+          <input id="ppt-search-input" class="search-input" type="search" placeholder="搜索知识点、类名或页码…" aria-label="搜索课件示例" />
+          <div id="ppt-kind-filter" class="ppt-kind-filter" role="group" aria-label="示例类型筛选">
+            <button class="ppt-kind-btn active" data-kind="all">全部</button>
+            <button class="ppt-kind-btn" data-kind="runnable">可运行</button>
+            <button class="ppt-kind-btn kind-err" data-kind="error" title="编译挑错和运行时陷阱">挑错 / 陷阱</button>
+
+            <button class="ppt-kind-btn" data-kind="star">收藏</button>
+            <button class="ppt-kind-btn" data-kind="wrong">错题</button>
+          </div>
+        </div>
+        <div class="catalog-tools">
+          <button id="chapter-index" aria-controls="ppt-chapter-list">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 3h1m3 0h8M2 8h1m3 0h8M2 13h1m3 0h8"/></svg>
+            全部章节
+          </button>
+          <button id="locate-current" aria-controls="ppt-chapter-list">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M8 0v4m0 8v4M0 8h4m8 0h4"/><circle cx="8" cy="8" r="1" fill="currentColor"/></svg>
+            定位当前
+          </button>
+        </div>
+        <div id="ppt-chapter-list" class="ppt-chapter-list"></div>
+      </div>
+
+      <!-- Tab 2: Local Workspace File Tree -->
+      <div id="view-files" class="sidebar-view hidden">
+        <div class="sub-toolbar">
+          <button id="btn-new-file" class="tool-chip" title="新建 .java 文件">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+            <span>新建文件</span>
+          </button>
+          <button id="btn-new-folder" class="tool-chip" title="新建文件夹/包">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              <line x1="12" y1="11" x2="12" y2="17"></line>
+              <line x1="9" y1="14" x2="15" y2="14"></line>
+            </svg>
+            <span>文件夹</span>
+          </button>
+          <button id="btn-refresh" class="icon-btn" title="刷新文件树">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+          <button id="trash" class="tool-chip">回收站</button>
+        </div>
+        <div id="file-tree" class="file-tree" role="tree"></div>
+      </div>
+    </aside>
+
+    <div class="resizer" data-resize="sidebar" title="拖动调整宽度"></div>
+
+    <!-- Center Pane: Lightweight Java Code Editor -->
+    <section id="pane-editor" class="pane editor-pane">
+      <div id="tabs" role="tablist" aria-label="打开的文件"></div>
+      <div class="pane-header editor-header">
+        <div class="editor-file-meta">
+          <span class="file-type-pill" id="file-type-pill">JAVA</span>
+          <span id="current-file-path" class="file-breadcrumb">未打开文件</span>
+          <span id="dirty-indicator" class="dirty-pill hidden" title="有未保存的更改">未保存</span>
+        </div>
+
+        <div class="pane-actions">
+          <button id="history" class="tool-chip" title="保存记录与磁盘对比">历史</button>
+          <div class="snippet-wrap">
+            <button id="btn-snippets" class="tool-chip" title="一键插入常用 Java 代码模板">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>代码模板</span>
+            </button>
+          </div>
+
+          <div class="font-size-group" title="调整代码字号">
+            <button id="btn-font-dec" class="icon-btn" title="缩小字号">A-</button>
+            <button id="btn-font-inc" class="icon-btn" title="放大字号">A+</button>
+          </div>
+
+          <button id="btn-save" class="tool-chip accent" title="保存当前文件" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>保存</span>
+          </button>
+
+          <button id="btn-maximize-editor" class="tool-chip btn-pane-max" title="代码区专注全屏 (Alt+Shift+F)">
+            <span class="pane-max-icon" aria-hidden="true"></span>
+            <span class="pane-max-label">全屏</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="editor-empty" class="editor-empty">
+        <div class="empty-card">
+          <div class="empty-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <p class="empty-title">准备开始你的 Java 练习</p>
+          <p class="empty-desc">从左侧选择 PPT 示例，查看讲解、编辑或运行代码</p>
+        </div>
+      </div>
+
+      <div id="editor-host" class="editor-host hidden"></div>
+
+      <!-- Inline Live Error Bar -->
+      <div id="live-error-bar" class="live-error-bar hidden" title="点击跳转到报错行">
+        <span class="live-err-dot"></span>
+        <span id="live-error-text" class="live-error-text"></span>
+        <span id="live-error-count" class="live-error-count"></span>
+      </div>
+
+      <footer class="editor-statusbar">
+        <div class="status-left">
+          <span id="status-cursor">行 1, 列 1</span>
+          <span class="status-sep">·</span>
+          <span id="status-lang">UTF-8 · Java</span>
+          <span class="status-sep">·</span>
+          <button id="status-live-check" class="live-check-pill ok" title="实时语法检查状态（点击重新检查或定位错误）">
+            <span class="live-check-dot"></span>
+            <span id="status-live-text">实时检查就绪</span>
+          </button>
+        </div>
+        <span id="status-shortcut">Ctrl+S 保存 · Ctrl+Enter 运行</span>
+      </footer>
+    </section>
+
+    <div class="resizer" data-resize="console" title="拖动调整宽度"></div>
+
+    <aside id="dock" class="pane" data-view="lesson">
+      <nav class="dock-tabs" aria-label="学习工具">
+        <button data-view="lesson">讲解</button><button data-view="console">控制台</button>
+        <button data-view="issues">问题 <span id="count"></span></button><button data-view="ai">问 AI</button>
+        <button id="hide-dock" title="收起面板">×</button>
+      </nav>
+      <section id="lesson"></section>
+      <section id="issues"><div id="checks"></div>
+      <div id="diagnostics-panel" class="diagnostics-panel hidden">
+        <div class="diagnostics-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>编译报错（点击条目跳转到出错行）</span>
+        </div>
+        <ul id="diagnostics-list" class="diagnostics-list"></ul>
+      </div>
+      </section>
+    <!-- Right Pane: Interactive Console & Diagnostics -->
+    <section id="pane-console" class="pane console-pane">
+      <div class="pane-header">
+        <div class="console-header-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="muted-icon">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="pane-title">运行控制台</span>
+          <span id="run-state-pill" class="state-pill idle">就绪</span>
+        </div>
+        <div class="pane-actions">
+          <button id="btn-clear-console" class="tool-chip" title="清空控制台输出">清空</button>
+          <button id="btn-maximize-console" class="tool-chip btn-pane-max" title="控制台全屏显示">
+            <span class="pane-max-icon" aria-hidden="true"></span>
+            <span class="pane-max-label">全屏</span>
+          </button>
+        </div>
+      </div>
+      <div id="console-output" class="console-output" aria-live="polite"></div>
+      <button id="input-toggle" class="tool-chip">展开标准输入</button>
+      <div id="stdin-bar" class="stdin-bar">
+        <div class="stdin-header">
+          <span class="stdin-label">标准输入（Scanner / System.in）</span>
+          <span id="stdin-hint" class="stdin-hint">程序运行后可输入</span>
+        </div>
+        <div class="stdin-controls">
+          <textarea
+            id="stdin-input"
+            class="stdin-input"
+            rows="2"
+            placeholder="程序运行中可在此打字按 Enter 发送，Shift+Enter 换行（支持粘贴多行测试数据）"
+            disabled
+          ></textarea>
+          <div class="stdin-actions">
+            <button id="btn-send-stdin" class="btn btn-primary-sm" disabled title="发送输入 (Enter)">发送</button>
+            <button id="btn-send-eof" class="btn btn-ghost-sm" disabled title="发送 EOF 结束输入，用于 while(sc.hasNext())">EOF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="ai-panel" class="pane ai-panel hidden" aria-labelledby="ai-panel-title">
+      <div class="pane-header">
+      <div id="ai-tools">
+        <button id="ask-method">当前方法</button><button id="ask-file">整个文件</button><button id="clear-ai">新对话</button>
+      </div>
+        <h2 id="ai-panel-title" class="pane-title">问 AI</h2>
+        <button id="btn-ai-close" type="button" class="tool-chip">收起</button>
+      </div>
+      <div class="ai-panel-content">
+        <div id="ai-selection-label" class="ai-selection-label"></div>
+        <details class="ai-selection">
+          <summary>查看将发送的代码</summary>
+          <pre id="ai-selected-code"></pre>
+        </details>
+        <form id="ai-question-form" class="ai-question-form">
+          <label for="ai-question">你的问题</label>
+          <textarea id="ai-question" class="modal-input ai-question" rows="3" maxlength="2000"
+            placeholder="例如：为什么这里要写成 static？"></textarea>
+          <div class="ai-question-actions">
+            <button id="btn-ai-explain" type="button" class="tool-chip">恢复默认问题</button>
+            <button id="btn-ai-send" type="submit" class="btn btn-primary-sm">发送</button>
+          </div>
+        </form>
+        <div id="ai-conversation" class="ai-conversation" aria-label="AI 问答"></div>
+        <form id="ai-followup-form" class="ai-question-form ai-followup-form hidden">
+          <label for="ai-followup">继续追问</label>
+          <textarea id="ai-followup" class="modal-input ai-question" rows="2" maxlength="2000"
+            placeholder="沿用当前代码和前面的问答" required></textarea>
+          <div class="ai-question-actions">
+            <button id="btn-ai-followup" type="submit" class="btn btn-primary-sm">追问</button>
+          </div>
+        </form>
+        <p id="ai-answer-status" class="ai-answer-status" role="status"></p>
+      </div>
+    </aside>
+    </aside>
+    <button id="shade" aria-label="关闭面板"></button>
+  </main>
+
+  <dialog id="ai-settings" class="modal-card ai-settings" aria-labelledby="ai-settings-title">
+    <form id="ai-settings-form" autocomplete="off">
+      <h2 id="ai-settings-title" class="modal-title">AI 设置</h2>
+      <p class="modal-desc">填写 OpenAI 兼容接口。提问会发送问题和选中的代码；追问还会发送本轮已有的问答。</p>
+      <label for="ai-base-url">Base URL</label>
+      <input id="ai-base-url" class="modal-input" type="url" placeholder="https://api.example.com/v1" required />
+      <label for="ai-model">模型名</label>
+      <input id="ai-model" class="modal-input" type="text" spellcheck="false" placeholder="服务商提供的模型名" required />
+      <label for="ai-api-key">API Key</label>
+      <input id="ai-api-key" class="modal-input" type="password" autocomplete="off" spellcheck="false" />
+      <label class="ai-remember"><input id="ai-remember-key" type="checkbox" /> 记住 Key</label>
+      <p class="modal-desc ai-settings-note">默认只保留到本机服务关闭；勾选后会把 Key 保存到本机，下次启动仍可使用。</p>
+      <p id="ai-settings-status" class="ai-settings-status" role="status"></p>
+      <div class="modal-actions">
+        <button id="btn-ai-clear-key" type="button" class="btn btn-ghost-sm hidden">移除 Key</button>
+        <button id="btn-ai-test" type="button" class="btn btn-ghost-sm">测试连接</button>
+        <button id="btn-ai-settings-cancel" type="button" class="btn btn-ghost-sm">取消</button>
+        <button id="btn-ai-settings-save" type="submit" class="btn btn-primary-sm">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <dialog id="sheet"><header><h3></h3><button title="关闭">×</button></header><div id="sheet-body"></div></dialog>
+  <!-- Custom Modal Dialog (Create / Rename / Delete / Help) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">标题</h3>
+      <div id="modal-desc" class="modal-desc hidden"></div>
+      <input id="modal-input" class="modal-input hidden" type="text" autocomplete="off" />
+      <p id="modal-error" class="modal-error hidden"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-ghost-sm">取消</button>
+        <button id="modal-confirm" class="btn btn-primary-sm">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/ppt-catalog.js"></script>
+  <script src="/autocomplete.js"></script>
+  <script src="/editor.js"></script>
+  <script src="/vendor/markdown-it.min.js"></script>
+  <script src="/ai.js"></script>
+  <script src="/vendor/editor.js"></script>
+  <script src="/lessons.js"></script>
+  <script src="/documents.js"></script>
+  <script src="/run.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

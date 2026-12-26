@@ -1,0 +1,546 @@
+{
+  "id": "ch07",
+  "title": "第 7 章 · 多线程",
+  "subtitle": "线程的创建、共享与同步、线程池",
+  "examples": [
+    {
+      "id": "ch07-p023",
+      "section": "7.2 · P23、P27",
+      "title": "实现 Runnable：把任务交给两个线程",
+      "path": "PPT示例/ch07_2_p023_RunableClassTest/RunableClassTest.java",
+      "tags": [
+        "Runnable",
+        "Thread",
+        "start",
+        "run",
+        "RunableClass"
+      ],
+      "summary": "两个任务都从 0 数到 9。沿着 rc1 → t1 → start() 看清谁保存数据、谁启动线程。",
+      "points": [
+        "Runnable 只要求提供 run()。任务类仍可以继承另一个父类。",
+        "线程一和线程二来自任务字段，并非 Thread 自动分配的线程名。"
+      ],
+      "lineNotes": [
+        {
+          "from": 1,
+          "to": 5,
+          "text": "RunableClass 实现 Runnable。构造时把传入的名称存入当前任务的 name 字段。"
+        },
+        {
+          "from": 7,
+          "to": 11,
+          "text": "每次执行 run 都有自己的局部变量 i。先输出 0，最后一次输出 9，i 到 10 时退出。"
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "text": "这里 new 了两个任务对象，各有一个 name；实现同一接口不等于共享同一个对象。"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "text": "构造 Thread 时传入目标任务。t1 将执行 rc1.run()，t2 则执行 rc2.run()。"
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "text": "start() 使新线程可被调度。观察每个名字后面的数字顺序，两个名字之间的先后没有保证。"
+        }
+      ],
+      "pitfall": "直接调用 t1.run() 是在当前线程执行普通方法，不会创建并发执行路径。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p029",
+        "ch07-p044"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "7、多线程.pdf · P23、P27",
+      "original": "public class RunableClass implements Runnable {\n\n    public void run(){  // 覆写run()方法，作为线程的操作主体\n        for(int i=0;i<10;i++){\n            System.out.println(name + \"运行，i = \" + i) ;\n        }\n    }\n}\n\npublic interface Runnable{\n    //必须实现，线程对象的线程体\n    public abstract void run();\n}",
+      "modified": true,
+      "modNote": "原文保留 P23 的类片段和接口声明。按 P27 截图补字段、构造器和测试入口；截图右侧被截，线程名补为“线程一、线程二”。合并为一个文件，使用 JDK 的 Runnable，保留课件类名 RunableClass。",
+      "lessonTitle": "启动线程：实现 Runnable 与继承 Thread",
+      "lessonPages": "P23–24、P27",
+      "output": "一次实测（线程调度顺序可能不同）：\n线程一运行，i = 0\n线程一运行，i = 1\n线程一运行，i = 2\n线程一运行，i = 3\n线程一运行，i = 4\n线程一运行，i = 5\n线程一运行，i = 6\n线程一运行，i = 7\n线程一运行，i = 8\n线程一运行，i = 9\n线程二运行，i = 0\n线程二运行，i = 1\n线程二运行，i = 2\n线程二运行，i = 3\n线程二运行，i = 4\n线程二运行，i = 5\n线程二运行，i = 6\n线程二运行，i = 7\n线程二运行，i = 8\n线程二运行，i = 9"
+    },
+    {
+      "id": "ch07-p024",
+      "section": "7.2 · P24、P27",
+      "title": "继承 Thread：直接启动子类对象",
+      "path": "PPT示例/ch07_2_p024_ThreadClassTest/ThreadClassTest.java",
+      "tags": [
+        "Thread",
+        "start",
+        "run",
+        "ThreadClass"
+      ],
+      "summary": "与上一段对照：这里 tc1 和 tc2 本身就是线程，不用再用 Thread 包装任务。",
+      "points": [
+        "Thread 本身实现了 Runnable。子类覆写 run()，由继承的 start() 启动。",
+        "这两段程序都应有 20 行，逐个线程检查 0～9 即可，不要求输出交替。"
+      ],
+      "lineNotes": [
+        {
+          "from": 1,
+          "to": 5,
+          "text": "继承 Thread 后可以调用 start()。这里自己声明的 name 只用于输出，没有调用 setName。"
+        },
+        {
+          "from": 7,
+          "to": 11,
+          "text": "覆写 run()，每个线程执行十次循环。名字标明输出来自哪个对象，i 只在这次调用内有效。"
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "text": "两次构造得到两个不同的线程对象，两个对象各有自己的实例字段。"
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "text": "main 先发出两次启动请求。即使 main 返回，已启动的非守护线程也能继续执行到 run 结束。"
+        }
+      ],
+      "pitfall": "同一个 Thread 只能启动一次。如果还要再跑一遍，需要创建新的线程对象。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p029"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "7、多线程.pdf · P24、P27",
+      "original": "public class ThreadClass extends Thread {\n\n    public void run(){  // 覆写run()方法，作为线程的操作主体\n        for(int i=0;i<10;i++){\n            System.out.println(name + \"运行，i = \" + i) ;\n        }\n    }\n}\n\npublic class Thread implements Runnable {\n    public void run(){  ……  }\n}",
+      "modified": true,
+      "modNote": "保留 P24 的子类和 Thread 示意声明。按 P27 截图补字段、构造器及测试入口，补齐截断的名称，合并到同一文件；实际继承 JDK 的 Thread。",
+      "partOf": "ch07-p023",
+      "output": "一次实测（线程调度顺序可能不同）：\n线程一运行，i = 0\n线程一运行，i = 1\n线程一运行，i = 2\n线程一运行，i = 3\n线程一运行，i = 4\n线程一运行，i = 5\n线程一运行，i = 6\n线程一运行，i = 7\n线程一运行，i = 8\n线程一运行，i = 9\n线程二运行，i = 0\n线程二运行，i = 1\n线程二运行，i = 2\n线程二运行，i = 3\n线程二运行，i = 4\n线程二运行，i = 5\n线程二运行，i = 6\n线程二运行，i = 7\n线程二运行，i = 8\n线程二运行，i = 9"
+    },
+    {
+      "id": "ch07-p029",
+      "section": "7.2 · P29–30",
+      "title": "两个窗口：各有十张票，还是共用十张？",
+      "path": "PPT示例/ch07_2_p029_TrainTicket/TrainTicket.java",
+      "tags": [
+        "火车票",
+        "Thread",
+        "Runnable",
+        "共享数据",
+        "余票"
+      ],
+      "summary": "先看两个窗口各卖了几张，再数程序里有几个保存 tickets 的对象。第二轮故意保留未同步的写法。",
+      "points": [
+        "P30 的差异来自对象数量。Thread 子类也可以接收同一个库存对象，Runnable 也可以分别实例化。",
+        "P31 的余额例子同理：若两个线程都读到 500，分别算出 600 和 400，后一次回写会盖掉前一次。"
+      ],
+      "lineNotes": [
+        {
+          "from": 1,
+          "to": 6,
+          "text": "tickets 是实例字段。每个 ThreadWindow 都从 10 开始，卖票只改变自己的余票。"
+        },
+        {
+          "from": 11,
+          "to": 16,
+          "text": "RunnableWindow 也用实例字段。两条线程若共用一个实例，就会读写同一份 tickets。判断大于 0 和扣票仍是分开的操作。"
+        },
+        {
+          "from": 24,
+          "to": 27,
+          "text": "两个 new 产生两份库存。第一轮的两个线程各卖 10 张，同一票号会出现两次。"
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "text": "两次 join 让主线程等到第一轮结束，方便区分输出；它们没有让两扇窗口互相等待。"
+        },
+        {
+          "from": 32,
+          "to": 34,
+          "text": "第二轮只 new 一次任务，两个 Thread 接收同一个 window。结果有时恰好正常，多跑几次也不能证明线程安全。"
+        }
+      ],
+      "pitfall": "共享库存不保证扣票安全。即使 println 按行输出，它也没有把检查余票和扣票一起锁住。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p023",
+        "ch07-p039"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "7、多线程.pdf · P29–30",
+      "original": "火车票余票共享示例\n【条件】\n火车票余票10张\n售票窗口2个\n对比Thread和Runable两种形式\n【建模】\n每个线程代表一个窗口\n在run()中进行卖票操作\n窗口每卖出一张就减扣一张",
+      "modified": true,
+      "modNote": "P29 给出题设，P30 给出结论，未附程序。按题意补写两轮对照，join 仅分隔两轮。下方原文为题设。",
+      "output": "一次实测（线程调度顺序可能不同）：\n两个 ThreadWindow 对象\nThread-0 卖出 10\nThread-0 卖出 9\nThread-0 卖出 8\nThread-0 卖出 7\nThread-0 卖出 6\nThread-0 卖出 5\nThread-1 卖出 10\nThread-1 卖出 9\nThread-1 卖出 8\nThread-1 卖出 7\nThread-1 卖出 6\nThread-0 卖出 4\nThread-0 卖出 3\nThread-0 卖出 2\nThread-0 卖出 1\nThread-1 卖出 5\nThread-1 卖出 4\nThread-1 卖出 3\nThread-1 卖出 2\nThread-1 卖出 1\n共用一个 RunnableWindow 对象\n窗口一 卖出 10\n窗口一 卖出 8\n窗口一 卖出 7\n窗口一 卖出 6\n窗口一 卖出 5\n窗口一 卖出 4\n窗口一 卖出 3\n窗口二 卖出 9\n窗口一 卖出 2\n窗口二 卖出 1"
+    },
+    {
+      "id": "ch07-p035",
+      "section": "7.3 · P35",
+      "title": "同步代码块：synchronized(this)",
+      "path": "PPT示例/ch07_3_p035_SyncThreadTest/SyncThreadTest.java",
+      "tags": [
+        "synchronized",
+        "SyncThread",
+        "this",
+        "sleep"
+      ],
+      "summary": "两个线程执行同一个任务。先拿到 this 的线程睡眠时，另一条线程能进来吗？",
+      "points": [
+        "从锁的身份判断互斥：同一个实例才共用实例锁；同一个类的静态同步方法共用类锁。",
+        "锁包住整个循环。若只包住一次输出，就不能保证同一线程连续打印五行。"
+      ],
+      "lineNotes": [
+        {
+          "from": 2,
+          "to": 6,
+          "text": "count 是类变量，构造时归零。本例在 start 之前完成所有构造，避免运行中又把共享计数清零。"
+        },
+        {
+          "from": 9,
+          "to": 9,
+          "text": "锁住当前的 SyncThread 实例。另一个线程要进入同一实例的同步块，必须等到这一整块退出。"
+        },
+        {
+          "from": 10,
+          "to": 12,
+          "text": "同一线程连续循环五次。currentThread() 取得正在执行的线程；后缀 ++ 先打印旧值，再把 count 加一。"
+        },
+        {
+          "from": 13,
+          "to": 15,
+          "text": "暂停 100 毫秒时仍持有锁。被中断会进入 catch；原例打印异常后继续下一轮。"
+        },
+        {
+          "from": 29,
+          "to": 32,
+          "text": "两个线程共用一个 task，所以 this 是同一对象。先拿锁的线程输出 0～4，另一个输出 5～9。"
+        }
+      ],
+      "pitfall": "不使用这把锁的普通方法仍可执行，包括示例中的 getCount()。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p039"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "7、多线程.pdf · P35",
+      "original": "class SyncThread implements Runnable {\n    private static int count;\n\n    public SyncThread() {\n        count = 0;\n    }\n\n    public void run() {\n        synchronized(this) {\n            for (int i = 0; i < 5; i ++) {\n                try {\n                    System.out.println(Thread.currentThread().getName() + \":\" + (count++));\n                    Thread.sleep(100);\n                } catch (InterruptedException e) {\n                    e.printStackTrace();\n                }\n            }\n        }\n    }\n\n    public int getCount() {\n        return count;\n    }\n}",
+      "modified": true,
+      "modNote": "原文按 P35 截图转录。仅在类后补两个线程共用一个任务的测试入口。",
+      "lessonTitle": "synchronized 的四种写法：锁住谁？",
+      "lessonPages": "P35–38",
+      "output": "一次实测（线程调度顺序可能不同）：\n甲:0\n甲:1\n甲:2\n甲:3\n甲:4\n乙:5\n乙:6\n乙:7\n乙:8\n乙:9"
+    },
+    {
+      "id": "ch07-p036",
+      "section": "7.3 · P36",
+      "title": "同步实例方法：锁住整个 run",
+      "path": "PPT示例/ch07_3_p036_SyncThreadTest/SyncThreadTest.java",
+      "tags": [
+        "synchronized",
+        "SyncThread",
+        "实例方法",
+        "run"
+      ],
+      "summary": "把 P35 的同步块移到方法声明，对比加锁范围。",
+      "points": [
+        "从锁的身份判断互斥：同一个实例才共用实例锁；同一个类的静态同步方法共用类锁。",
+        "锁包住整个循环。若只包住一次输出，就不能保证同一线程连续打印五行。"
+      ],
+      "lineNotes": [
+        {
+          "from": 2,
+          "to": 6,
+          "text": "count 是类变量，构造时归零。本例在 start 之前完成所有构造，避免运行中又把共享计数清零。"
+        },
+        {
+          "from": 8,
+          "to": 8,
+          "text": "调用同步实例方法前必须取得接收对象的锁。这里 run 的整个方法体就是 P35 同步块中的循环。"
+        },
+        {
+          "from": 9,
+          "to": 11,
+          "text": "同一线程连续循环五次。currentThread() 取得正在执行的线程；后缀 ++ 先打印旧值，再把 count 加一。"
+        },
+        {
+          "from": 12,
+          "to": 14,
+          "text": "暂停 100 毫秒时仍持有锁。被中断会进入 catch；原例打印异常后继续下一轮。"
+        },
+        {
+          "from": 23,
+          "to": 26,
+          "text": "两个线程共用一个 task，所以 this 是同一对象。先拿锁的线程输出 0～4，另一个输出 5～9。"
+        }
+      ],
+      "pitfall": "count 虽然是 static，实例方法锁的仍是 this。若每个线程各自创建任务，这两把锁互不排斥。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p039"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "7、多线程.pdf · P36",
+      "original": "    public synchronized void run() {\n        for (int i = 0; i < 5; i ++) {\n            try {\n                System.out.println(Thread.currentThread().getName() + \":\" + (count++));\n                Thread.sleep(100);\n            } catch (InterruptedException e) {\n                e.printStackTrace();\n            }\n        }\n    }",
+      "modified": true,
+      "modNote": "原文按 P36 截图转录。沿用 P35 的字段与构造器，补类外壳和共享任务的测试入口。",
+      "partOf": "ch07-p035",
+      "output": "一次实测（线程调度顺序可能不同）：\n甲:0\n甲:1\n甲:2\n甲:3\n甲:4\n乙:5\n乙:6\n乙:7\n乙:8\n乙:9"
+    },
+    {
+      "id": "ch07-p037",
+      "section": "7.3 · P37",
+      "title": "静态同步方法：两个实例共用类锁",
+      "path": "PPT示例/ch07_3_p037_SyncThreadTest/SyncThreadTest.java",
+      "tags": [
+        "synchronized",
+        "SyncThread",
+        "static",
+        "类锁"
+      ],
+      "summary": "两个对象各有自己的实例锁，为什么输出仍然分成两组？",
+      "points": [
+        "从锁的身份判断互斥：同一个实例才共用实例锁；同一个类的静态同步方法共用类锁。",
+        "锁包住整个循环。若只包住一次输出，就不能保证同一线程连续打印五行。"
+      ],
+      "lineNotes": [
+        {
+          "from": 2,
+          "to": 6,
+          "text": "count 是类变量，构造时归零。本例在 start 之前完成所有构造，避免运行中又把共享计数清零。"
+        },
+        {
+          "from": 8,
+          "to": 8,
+          "text": "静态同步方法取得 SyncThread.class 的锁。两个不同实例都要通过这一道入口，才能修改共享的 count。"
+        },
+        {
+          "from": 9,
+          "to": 11,
+          "text": "同一线程连续循环五次。currentThread() 取得正在执行的线程；后缀 ++ 先打印旧值，再把 count 加一。"
+        },
+        {
+          "from": 12,
+          "to": 14,
+          "text": "暂停 100 毫秒时仍持有锁。被中断会进入 catch；原例打印异常后继续下一轮。"
+        },
+        {
+          "from": 20,
+          "to": 20,
+          "text": "两个 run 都调用同一个静态方法。这里 run 也带 synchronized，但两个任务的实例锁各不相同。"
+        },
+        {
+          "from": 26,
+          "to": 29,
+          "text": "分别构造两个任务，仍共用同一个 SyncThread.class。甲乙谁先拿锁不确定，但两组数字不会交错。"
+        }
+      ],
+      "pitfall": "不要把 run 上的实例锁和 method 上的类锁混为一把。本例真正让两个实例互斥的是后者。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p039"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "7、多线程.pdf · P37",
+      "original": "    public synchronized static void method() {\n        for (int i = 0; i < 5; i ++) {\n            try {\n                System.out.println(Thread.currentThread().getName() + \":\" + (count++));\n                Thread.sleep(100);\n            } catch (InterruptedException e) {\n                e.printStackTrace();\n            }\n        }\n    }\n\n    public synchronized void run() {\n        method();\n    }\n}",
+      "modified": true,
+      "modNote": "原文按 P37 截图转录。按 P35 补类头、字段、构造器，保留截图中两处 synchronized；入口分别创建两个任务。",
+      "partOf": "ch07-p035",
+      "output": "一次实测（线程调度顺序可能不同）：\n甲:0\n甲:1\n甲:2\n甲:3\n甲:4\n乙:5\n乙:6\n乙:7\n乙:8\n乙:9"
+    },
+    {
+      "id": "ch07-p038",
+      "section": "7.3 · P38",
+      "title": "类锁代码块：synchronized(SyncThread.class)",
+      "path": "PPT示例/ch07_3_p038_SyncThreadTest/SyncThreadTest.java",
+      "tags": [
+        "synchronized",
+        "SyncThread",
+        "class",
+        "类锁"
+      ],
+      "summary": "与 P37 比较：锁的对象相同，但临界区可以只包含方法中的一部分。",
+      "points": [
+        "从锁的身份判断互斥：同一个实例才共用实例锁；同一个类的静态同步方法共用类锁。",
+        "锁包住整个循环。若只包住一次输出，就不能保证同一线程连续打印五行。"
+      ],
+      "lineNotes": [
+        {
+          "from": 2,
+          "to": 6,
+          "text": "count 是类变量，构造时归零。本例在 start 之前完成所有构造，避免运行中又把共享计数清零。"
+        },
+        {
+          "from": 9,
+          "to": 9,
+          "text": "用类字面量明确指定锁对象。这里只有大括号内的循环受保护，方法本身不要求先加锁。"
+        },
+        {
+          "from": 10,
+          "to": 12,
+          "text": "同一线程连续循环五次。currentThread() 取得正在执行的线程；后缀 ++ 先打印旧值，再把 count 加一。"
+        },
+        {
+          "from": 13,
+          "to": 15,
+          "text": "暂停 100 毫秒时仍持有锁。被中断会进入 catch；原例打印异常后继续下一轮。"
+        },
+        {
+          "from": 22,
+          "to": 22,
+          "text": "两个 run 都调用同一个静态方法。静态方法内的同步块决定哪一段代码需要互斥。"
+        },
+        {
+          "from": 28,
+          "to": 31,
+          "text": "分别构造两个任务，仍共用同一个 SyncThread.class。甲乙谁先拿锁不确定，但两组数字不会交错。"
+        }
+      ],
+      "pitfall": "持有类锁不会禁止其他线程调用只获取实例锁的方法。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p039"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "7、多线程.pdf · P38",
+      "original": "class SyncThread implements Runnable {\n    private static int count;\n\n    public SyncThread() {\n        count = 0;\n    }\n\n    public static void method() {\n        synchronized(SyncThread.class) {\n            for (int i = 0; i < 5; i ++) {\n                try {\n                    System.out.println(Thread.currentThread().getName() + \":\" + (count++));\n                    Thread.sleep(100);\n                } catch (InterruptedException e) {\n                    e.printStackTrace();\n                }\n            }\n        }\n    }",
+      "modified": true,
+      "modNote": "原文按 P38 截图转录。截图止于 method 的右括号；补 run、类结尾和两个独立任务的测试入口。",
+      "partOf": "ch07-p035",
+      "output": "一次实测（线程调度顺序可能不同）：\n甲:0\n甲:1\n甲:2\n甲:3\n甲:4\n乙:5\n乙:6\n乙:7\n乙:8\n乙:9"
+    },
+    {
+      "id": "ch07-p039",
+      "section": "7.3 · P39",
+      "title": "两个窗口同步售票：检查和扣票用同一把锁",
+      "path": "PPT示例/ch07_3_p039_TrainTicketSync/TrainTicketSync.java",
+      "tags": [
+        "火车票",
+        "synchronized",
+        "共享对象",
+        "Thread",
+        "Runnable"
+      ],
+      "summary": "P29 的两种写法都改为共享一份库存。逐轮核对：票号从 10 到 1 各一次，不要求两个窗口各卖五张。",
+      "points": [
+        "若两个窗口各有独立库存，加锁也不能把两份 10 张合成一份。",
+        "把判断放在锁外，最后一张票仍可能被两个人同时看见。"
+      ],
+      "lineNotes": [
+        {
+          "from": 2,
+          "to": 2,
+          "text": "一份 TicketWindow 就有一份 10 张的库存。两轮对照各自从 10 开始。"
+        },
+        {
+          "from": 5,
+          "to": 9,
+          "text": "每卖一张就重新竞争锁。拿到锁以后才检查余票，为 0 就退出 run，退出时也会释放锁。"
+        },
+        {
+          "from": 10,
+          "to": 12,
+          "text": "报出票号和扣减都在同一个临界区。另一窗口只能看到本次扣减后的余票。"
+        },
+        {
+          "from": 20,
+          "to": 26,
+          "text": "Thread 子类保存传入的共享对象。线程启动后，在自己的 run 里调用该对象的业务代码。"
+        },
+        {
+          "from": 33,
+          "to": 39,
+          "text": "第一轮把同一个 first 传给两个 ThreadWindow。两次 join 只为等第一轮卖完。"
+        },
+        {
+          "from": 42,
+          "to": 44,
+          "text": "第二轮直接把同一个 second 交给两个 Thread。两种写法共用同一段安全的售票逻辑。"
+        }
+      ],
+      "pitfall": "这里的 this 指 TicketWindow。若锁定两个不同的 ThreadWindow 实例，不能保护共同库存。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p029",
+        "ch07-p035"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "7、多线程.pdf · P39",
+      "original": "火车票余票共享示例（数据同步）\n【条件】\n火车票余票10张\n售票窗口2个\n对比Thread和Runable两种形式\n【建模】\n每个线程代表一个窗口\n在run()中进行卖票操作（对代码增加synchronized同步锁）\n窗口每卖出一张就减扣一张",
+      "modified": true,
+      "modNote": "P39 只有题设。按 P30 所述传入同一个对象，用 P35 的同步块补写两种售票方式；原文栏展示题设。",
+      "output": "一次实测（线程调度顺序可能不同）：\n继承 Thread，共用一份余票\n窗口一 卖出 10\n窗口一 卖出 9\n窗口一 卖出 8\n窗口一 卖出 7\n窗口一 卖出 6\n窗口一 卖出 5\n窗口二 卖出 4\n窗口二 卖出 3\n窗口二 卖出 2\n窗口二 卖出 1\n实现 Runnable，共用一份余票\n窗口一 卖出 10\n窗口二 卖出 9\n窗口二 卖出 8\n窗口二 卖出 7\n窗口二 卖出 6\n窗口二 卖出 5\n窗口二 卖出 4\n窗口二 卖出 3\n窗口二 卖出 2\n窗口二 卖出 1"
+    },
+    {
+      "id": "ch07-p044",
+      "section": "7.4 · P44–45",
+      "title": "线程池：提交任务与有序关闭",
+      "path": "PPT示例/ch07_4_p044_ExecutorTest/ExecutorTest.java",
+      "tags": [
+        "Executor",
+        "ExecutorService",
+        "execute",
+        "shutdown",
+        "shutdownNow",
+        "线程池"
+      ],
+      "summary": "复用前面的计数任务，让一个工作线程按提交顺序执行。对照 P44，辨认两种关闭方法。",
+      "points": [
+        "P44 第二个声明应为 List<Runnable> shutdownNow()。Java 不能仅凭返回值不同重载同名同参方法。",
+        "shutdownNow 尝试中断正在执行的任务，返回尚未开始的任务列表。"
+      ],
+      "lineNotes": [
+        {
+          "from": 1,
+          "to": 2,
+          "text": "ExecutorService 是接收任务的接口类型，Executors 是提供创建方法的工具类。"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "text": "P45 的单线程执行器同一时刻只处理一个任务，后提交的任务要先排队。"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "text": "execute 接收 Runnable。两个参数都是任务，不必为它们分别 new Thread 或调用 start。"
+        },
+        {
+          "from": 9,
+          "to": 9,
+          "text": "shutdown 停止接收新任务，但会让已提交的任务继续执行。调用返回不代表任务已经结束。"
+        },
+        {
+          "from": 13,
+          "to": 21,
+          "text": "复用 P23 的循环。先完整输出任务一的 0～9，再输出任务二的 0～9。"
+        }
+      ],
+      "pitfall": "忘记关闭线程池，工作线程可能一直等待下一个任务，输出完毕后程序仍不退出。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch07-p023"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "7、多线程.pdf · P44–45",
+      "original": "public interface Executor{\n    void execute(Runnable command)；\n    //Runnable 表示任务\n}\npublic interface ExecutorService extends Executor{\n    void shutdown();   //扩展Executor的关闭功能\n    List<Runnable> shutdown();\n    ………………\n}",
+      "modified": true,
+      "modNote": "保留 P44 接口示意中的原写法（含同名方法笔误）。运行版调用 JDK 接口，选用 P45 的单线程池，沿用 P23、P27 的任务。",
+      "output": "任务一运行，i = 0\n任务一运行，i = 1\n任务一运行，i = 2\n任务一运行，i = 3\n任务一运行，i = 4\n任务一运行，i = 5\n任务一运行，i = 6\n任务一运行，i = 7\n任务一运行，i = 8\n任务一运行，i = 9\n任务二运行，i = 0\n任务二运行，i = 1\n任务二运行，i = 2\n任务二运行，i = 3\n任务二运行，i = 4\n任务二运行，i = 5\n任务二运行，i = 6\n任务二运行，i = 7\n任务二运行，i = 8\n任务二运行，i = 9"
+    }
+  ]
+}

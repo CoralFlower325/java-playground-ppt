@@ -1,0 +1,1036 @@
+{
+  "id": "ch05",
+  "title": "第 5 章 · 异常处理",
+  "subtitle": "5.1–5.3 异常分类、捕获与传递、自定义异常",
+  "examples": [
+    {
+      "id": "ch05-checked",
+      "section": "5.1 · P14",
+      "kind": "error",
+      "title": "未处理的文件异常",
+      "path": "PPT示例/ch05_1_p14_checked/CheckedReader.java",
+      "tags": [
+        "FileNotFoundException",
+        "受检异常",
+        "Scanner",
+        "文件读取"
+      ],
+      "summary": "文件明明存在，为什么仍然编译失败？先找到 new Scanner(...)，再看被注释掉的 catch。编译器关心的是调用可能抛出的受检异常，调用方可以捕获，也可以声明 throws。",
+      "original": "public static void readfile(String filename) {\n    // try {\n        ArrayList<String> lineList=new ArrayList<>();\n        Scanner scanner = new Scanner(new File(filename));\n        scanner.useDelimiter(System.getProperty(\"line.separator\"));\n        while (scanner.hasNext()) {\n            String line = scanner.next();\n            System.out.println(line);\n            lineList.add(line);\n        }\n\n        scanner.close();\n\n    // } catch (FileNotFoundException e) {\n    //     System.out.println(e);\n    // }\n}",
+      "sourceNote": "5.1、异常分类.pdf · P14",
+      "relatedFiles": [
+        "PPT示例/ch05_1_p14_checked/Students.txt"
+      ],
+      "points": [
+        "new File 只构造路径；Scanner(File) 要真正打开文件，其声明包含 FileNotFoundException。",
+        "设置系统换行符为分隔符。hasNext 判断是否还有内容，next 取出一段，再打印并加入列表。",
+        "close 在正常路径中关闭文件。截图中的 try 和 catch 都被注释，编译器找不到处理措施。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "new File 只构造路径；Scanner(File) 要真正打开文件，其声明包含 FileNotFoundException。",
+          "from": 5
+        },
+        {
+          "to": 14,
+          "text": "设置系统换行符为分隔符。hasNext 判断是否还有内容，next 取出一段，再打印并加入列表。",
+          "from": 9
+        },
+        {
+          "to": 18,
+          "text": "close 在正常路径中关闭文件。截图中的 try 和 catch 都被注释，编译器找不到处理措施。",
+          "from": 15
+        }
+      ],
+      "pitfall": "编译时不能依据你电脑上恰好存在一个文件来免除检查。",
+      "relatedIds": [
+        "ch05-reader",
+        "ch05-loader"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "补导入、外层类、main 和样例文件；P14 提示框遮住的 Scanner 声明左侧按 5.2 P25 同例补读。",
+      "solution": "import java.io.*;\nimport java.util.*;\n\npublic class CheckedReader {\n    public static void readfile(String filename) {\n        try {\n            ArrayList<String> lineList=new ArrayList<>();\n            Scanner scanner = new Scanner(new File(filename));\n            scanner.useDelimiter(System.getProperty(\"line.separator\"));\n            while (scanner.hasNext()) {\n                String line = scanner.next();\n                System.out.println(line);\n                lineList.add(line);\n            }\n            scanner.close();\n        } catch (FileNotFoundException e) {\n            System.out.println(e);\n        }\n    }\n\n    public static void main(String[] args) {\n        readfile(\"Students.txt\");\n    }\n}\n",
+      "hints": [
+        "找一个可能打开外部文件的构造器。",
+        "读出 javac 标记的受检异常类型，再看方法体和方法头。",
+        "恢复成对的 try 与 catch 行，也可以在方法声明处将异常向上传递并在调用端处理。"
+      ],
+      "output": "CheckedReader.java:8: 错误: 未报告的异常错误FileNotFoundException; 必须对其进行捕获或声明以便抛出\n            Scanner scanner = new Scanner(new File(filename));\n                              ^\n1 个错误",
+      "solutionOutput": "Alice 95\nBob 80"
+    },
+    {
+      "id": "ch05-arithmetic",
+      "lessonTitle": "六种运行时异常：逐段判断",
+      "lessonPages": "P18–19",
+      "section": "5.1 · P18",
+      "kind": "trap",
+      "title": "整数除数为零 · ArithmeticException",
+      "path": "PPT示例/ch05_1_p18_arithmetic/ArithmeticExceptionDemo.java",
+      "tags": [
+        "运行时异常",
+        "ArithmeticException"
+      ],
+      "summary": "先判断 5 / 0 和 println 谁先执行。六段代码分别运行，避免第一个异常打断后面的演示。",
+      "original": "System.out.println(5/0);",
+      "sourceNote": "5.1、异常分类.pdf · P18",
+      "relatedFiles": [],
+      "points": [
+        "5 和 0 都是 int，求商失败，println 尚未执行。",
+        "先检查除数。要比较浮点结果，可把分子改为 5.0。",
+        "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。"
+      ],
+      "lineNotes": [
+        {
+          "to": 4,
+          "text": "5 和 0 都是 int，求商失败，println 尚未执行。",
+          "from": 4
+        },
+        {
+          "to": 4,
+          "text": "先检查除数。要比较浮点结果，可把分子改为 5.0。",
+          "from": 4
+        },
+        {
+          "to": 7,
+          "text": "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。",
+          "from": 5
+        }
+      ],
+      "pitfall": "浮点除法的行为不同：5.0/0 得 Infinity。",
+      "relatedIds": [
+        "ch05-auto",
+        "ch05-divide"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "保留原页语句，补外层类、main、正常结束提示和指定类型的 catch，方便独立观察异常。",
+      "solution": "public class ArithmeticExceptionDemo {\n    public static void main(String[] args) {\n        try {\n            System.out.println(5/1);\n            System.out.println(\"正常结束\");\n        } catch (ArithmeticException e) {\n            System.out.println(e);\n        }\n    }\n}\n",
+      "hints": [
+        "先观察打印正常结束之前的表达式。",
+        "5 和 0 都是 int，求商失败，println 尚未执行。",
+        "先检查除数。要比较浮点结果，可把分子改为 5.0。"
+      ],
+      "output": "java.lang.ArithmeticException: / by zero",
+      "solutionOutput": "5\n正常结束"
+    },
+    {
+      "id": "ch05-null",
+      "partOf": "ch05-arithmetic",
+      "section": "5.1 · P18",
+      "kind": "trap",
+      "title": "空引用调用方法 · NullPointerException",
+      "path": "PPT示例/ch05_1_p18_null/NullPointerExceptionDemo.java",
+      "tags": [
+        "运行时异常",
+        "NullPointerException"
+      ],
+      "summary": "s 是 null。在 s.equals(\"\") 中，出错的是调用方法这一步，还是比较的结果？",
+      "original": "String s=null;\nboolean eq=s.equals(\"\");",
+      "sourceNote": "5.1、异常分类.pdf · P18",
+      "relatedFiles": [],
+      "points": [
+        "null 表示此时没有对象，赋值本身合法。",
+        "调用 equals 需要一个接收对象，s 此时并不指向对象。",
+        "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。"
+      ],
+      "lineNotes": [
+        {
+          "to": 4,
+          "text": "null 表示此时没有对象，赋值本身合法。",
+          "from": 4
+        },
+        {
+          "to": 5,
+          "text": "调用 equals 需要一个接收对象，s 此时并不指向对象。",
+          "from": 5
+        },
+        {
+          "to": 8,
+          "text": "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。",
+          "from": 6
+        }
+      ],
+      "pitfall": "空字符串不是 null。若希望 null 也能安全参与比较，可用 \"\".equals(s)。",
+      "relatedIds": [],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "保留原页语句，补外层类、main、正常结束提示和指定类型的 catch，方便独立观察异常。",
+      "solution": "public class NullPointerExceptionDemo {\n    public static void main(String[] args) {\n        try {\n            String s=null;\n            boolean eq=\"\".equals(s);\n            System.out.println(\"正常结束\");\n        } catch (NullPointerException e) {\n            System.out.println(e);\n        }\n    }\n}\n",
+      "hints": [
+        "先观察打印正常结束之前的表达式。",
+        "null 表示此时没有对象，赋值本身合法。",
+        "调用 equals 需要一个接收对象，s 此时并不指向对象。"
+      ],
+      "output": "java.lang.NullPointerException",
+      "solutionOutput": "正常结束"
+    },
+    {
+      "id": "ch05-array",
+      "partOf": "ch05-arithmetic",
+      "section": "5.1 · P18",
+      "kind": "trap",
+      "title": "数组的最后一个下标 · ArrayIndexOutOfBoundsException",
+      "path": "PPT示例/ch05_1_p18_array/ArrayIndexOutOfBoundsExceptionDemo.java",
+      "tags": [
+        "运行时异常",
+        "ArrayIndexOutOfBoundsException"
+      ],
+      "summary": "长度为 3 的数组只有下标 0、1、2。观察读取 a[3] 时赋值是否完成。",
+      "original": "int[] a=new int[3]; int b=a[3];",
+      "sourceNote": "5.1、异常分类.pdf · P18",
+      "relatedFiles": [],
+      "points": [
+        "new int[3] 创建 3 个元素，合法下标是 0、1、2。",
+        "a[3] 访问第四个元素，右侧求值失败，b 没有得到结果。",
+        "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。"
+      ],
+      "lineNotes": [
+        {
+          "to": 4,
+          "text": "new int[3] 创建 3 个元素，合法下标是 0、1、2。",
+          "from": 4
+        },
+        {
+          "to": 4,
+          "text": "a[3] 访问第四个元素，右侧求值失败，b 没有得到结果。",
+          "from": 4
+        },
+        {
+          "to": 7,
+          "text": "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。",
+          "from": 5
+        }
+      ],
+      "pitfall": "数组的 length 是元素个数，不是末尾下标。",
+      "relatedIds": [
+        "ch05-string"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "保留原页语句，补外层类、main、正常结束提示和指定类型的 catch，方便独立观察异常。",
+      "solution": "public class ArrayIndexOutOfBoundsExceptionDemo {\n    public static void main(String[] args) {\n        try {\n            int[] a=new int[3]; int b=a[a.length - 1];\n            System.out.println(\"正常结束\");\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(e);\n        }\n    }\n}\n",
+      "hints": [
+        "先观察打印正常结束之前的表达式。",
+        "new int[3] 创建 3 个元素，合法下标是 0、1、2。",
+        "a[3] 访问第四个元素，右侧求值失败，b 没有得到结果。"
+      ],
+      "output": "java.lang.ArrayIndexOutOfBoundsException: 3",
+      "solutionOutput": "正常结束"
+    },
+    {
+      "id": "ch05-string",
+      "partOf": "ch05-arithmetic",
+      "section": "5.1 · P18",
+      "kind": "trap",
+      "title": "charAt 的下标范围 · StringIndexOutOfBoundsException",
+      "path": "PPT示例/ch05_1_p18_string/StringIndexOutOfBoundsExceptionDemo.java",
+      "tags": [
+        "运行时异常",
+        "StringIndexOutOfBoundsException"
+      ],
+      "summary": "先数出 hello 的长度，再判断 charAt(6) 能否取到字符。对比上一段的数组越界。",
+      "original": "String s=\"hello\"; char c=s.charAt(6);",
+      "sourceNote": "5.1、异常分类.pdf · P18",
+      "relatedFiles": [],
+      "points": [
+        "字符串 hello 长度为 5，合法下标从 0 到 4。",
+        "charAt(6) 试图读取第七个字符，还未赋给 c 就抛出异常。",
+        "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。"
+      ],
+      "lineNotes": [
+        {
+          "to": 4,
+          "text": "字符串 hello 长度为 5，合法下标从 0 到 4。",
+          "from": 4
+        },
+        {
+          "to": 4,
+          "text": "charAt(6) 试图读取第七个字符，还未赋给 c 就抛出异常。",
+          "from": 4
+        },
+        {
+          "to": 7,
+          "text": "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。",
+          "from": 5
+        }
+      ],
+      "pitfall": "读取最后一位用 length() - 1；空串没有最后一位。",
+      "relatedIds": [
+        "ch05-array"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "保留原页语句，补外层类、main、正常结束提示和指定类型的 catch，方便独立观察异常。",
+      "solution": "public class StringIndexOutOfBoundsExceptionDemo {\n    public static void main(String[] args) {\n        try {\n            String s=\"hello\"; char c=s.charAt(s.length() - 1);\n            System.out.println(\"正常结束\");\n        } catch (StringIndexOutOfBoundsException e) {\n            System.out.println(e);\n        }\n    }\n}\n",
+      "hints": [
+        "先观察打印正常结束之前的表达式。",
+        "字符串 hello 长度为 5，合法下标从 0 到 4。",
+        "charAt(6) 试图读取第七个字符，还未赋给 c 就抛出异常。"
+      ],
+      "output": "java.lang.StringIndexOutOfBoundsException: String index out of range: 6",
+      "solutionOutput": "正常结束"
+    },
+    {
+      "id": "ch05-cast",
+      "partOf": "ch05-arithmetic",
+      "section": "5.1 · P19",
+      "kind": "trap",
+      "title": "引用强转看实际类型 · ClassCastException",
+      "path": "PPT示例/ch05_1_p19_cast/ClassCastExceptionDemo.java",
+      "tags": [
+        "运行时异常",
+        "ClassCastException"
+      ],
+      "summary": "强制转换不会把 Object 变成字符串。判断能否转换，要看 new 出来的实际对象。",
+      "original": "Object obj=new Object(); String s=(String)obj;",
+      "sourceNote": "5.1、异常分类.pdf · P19",
+      "relatedFiles": [],
+      "points": [
+        "变量声明为 Object，实际创建的也是 Object，而非 String。",
+        "强制类型转换通过编译，但运行时类型检查失败。",
+        "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。"
+      ],
+      "lineNotes": [
+        {
+          "to": 4,
+          "text": "变量声明为 Object，实际创建的也是 Object，而非 String。",
+          "from": 4
+        },
+        {
+          "to": 4,
+          "text": "强制类型转换通过编译，但运行时类型检查失败。",
+          "from": 4
+        },
+        {
+          "to": 7,
+          "text": "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。",
+          "from": 5
+        }
+      ],
+      "pitfall": "强转不会将任意对象转换成一段文本。若要文本表示，使用 String.valueOf(obj)。",
+      "relatedIds": [
+        "ch05-null"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "保留原页语句，补外层类、main、正常结束提示和指定类型的 catch，方便独立观察异常。",
+      "solution": "public class ClassCastExceptionDemo {\n    public static void main(String[] args) {\n        try {\n            Object obj=new Object(); String s=String.valueOf(obj);\n            System.out.println(\"正常结束\");\n        } catch (ClassCastException e) {\n            System.out.println(e);\n        }\n    }\n}\n",
+      "hints": [
+        "先观察打印正常结束之前的表达式。",
+        "变量声明为 Object，实际创建的也是 Object，而非 String。",
+        "强制类型转换通过编译，但运行时类型检查失败。"
+      ],
+      "output": "java.lang.ClassCastException: java.lang.Object cannot be cast to java.lang.String",
+      "solutionOutput": "正常结束"
+    },
+    {
+      "id": "ch05-number",
+      "partOf": "ch05-arithmetic",
+      "section": "5.1 · P19",
+      "kind": "trap",
+      "title": "不能转换为十进制整数 · NumberFormatException",
+      "path": "PPT示例/ch05_1_p19_number/NumberFormatExceptionDemo.java",
+      "tags": [
+        "运行时异常",
+        "NumberFormatException"
+      ],
+      "summary": "parseInt 默认按十进制解析。P19 说明 NumberFormatException 继承 IllegalArgumentException；日期转换只是文字举例。",
+      "original": "int i= Integer.parseInt(\"ab3\");",
+      "sourceNote": "5.1、异常分类.pdf · P19",
+      "relatedFiles": [],
+      "points": [
+        "parseInt 默认按十进制解析，ab3 中的 a 和 b 都不是十进制数字。",
+        "NumberFormatException 是 IllegalArgumentException 的子类，可单独处理。",
+        "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。"
+      ],
+      "lineNotes": [
+        {
+          "to": 4,
+          "text": "parseInt 默认按十进制解析，ab3 中的 a 和 b 都不是十进制数字。",
+          "from": 4
+        },
+        {
+          "to": 4,
+          "text": "NumberFormatException 是 IllegalArgumentException 的子类，可单独处理。",
+          "from": 4
+        },
+        {
+          "to": 7,
+          "text": "若前面的语句抛出匹配的异常，就跳过“正常结束”，改由 catch 打印 e。改正后再运行，比较此处的输出。",
+          "from": 5
+        }
+      ],
+      "pitfall": "若需要分别处理两类异常，子类 catch 要写在父类前。",
+      "relatedIds": [
+        "ch05-order"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "保留原页语句，补外层类、main、正常结束提示和指定类型的 catch，方便独立观察异常。",
+      "solution": "public class NumberFormatExceptionDemo {\n    public static void main(String[] args) {\n        try {\n            int i= Integer.parseInt(\"123\");\n            System.out.println(\"正常结束\");\n        } catch (NumberFormatException e) {\n            System.out.println(e);\n        }\n    }\n}\n",
+      "hints": [
+        "先观察打印正常结束之前的表达式。",
+        "parseInt 默认按十进制解析，ab3 中的 a 和 b 都不是十进制数字。",
+        "NumberFormatException 是 IllegalArgumentException 的子类，可单独处理。"
+      ],
+      "output": "java.lang.NumberFormatException: For input string: \"ab3\"",
+      "solutionOutput": "正常结束"
+    },
+    {
+      "id": "ch05-auto",
+      "section": "5.2 · P7",
+      "kind": "trap",
+      "title": "JVM 自动抛出异常",
+      "path": "PPT示例/ch05_2_p07_auto/AutoEx.java",
+      "tags": [
+        "ArithmeticException",
+        "异常栈",
+        "main"
+      ],
+      "summary": "这次不写 catch。观察错误栈上的类名、方法名和行号，并与 5.1 中捕获异常的版本比较。",
+      "original": "public class AutoEx{\n    public static void main(String[] args){\n        System.out.println(5/0);\n    }\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P7",
+      "relatedFiles": [],
+      "points": [
+        "主线程进入 main 方法。",
+        "先求参数 5/0，整数除零触发 ArithmeticException，println 没有正常执行。",
+        "当前方法没有捕获异常，主线程因未捕获的异常退出。栈中的 AutoEx.java:3 指向现场。"
+      ],
+      "lineNotes": [
+        {
+          "to": 2,
+          "text": "主线程进入 main 方法。",
+          "from": 2
+        },
+        {
+          "to": 3,
+          "text": "先求参数 5/0，整数除零触发 ArithmeticException，println 没有正常执行。",
+          "from": 3
+        },
+        {
+          "to": 4,
+          "text": "当前方法没有捕获异常，主线程因未捕获的异常退出。栈中的 AutoEx.java:3 指向现场。",
+          "from": 3
+        }
+      ],
+      "pitfall": "本题故意以异常退出，能通过编译不等于运行时没有异常。",
+      "relatedIds": [
+        "ch05-arithmetic",
+        "ch05-manual"
+      ],
+      "deterministic": false,
+      "solution": "public class AutoEx{\n    public static void main(String[] args){\n        try {\n            System.out.println(5/0);\n        } catch (ArithmeticException e) {\n            System.out.println(\"除数不能为 0\");\n        }\n    }\n}\n",
+      "hints": [
+        "先检查算术表达式的类型。",
+        "思考除数为 0 时，谁来处理异常？",
+        "在 main 中捕获 ArithmeticException 并给出提示。"
+      ],
+      "output": "Exception in thread \"main\" java.lang.ArithmeticException: / by zero\n\tat AutoEx.main(AutoEx.java:3)",
+      "solutionOutput": "除数不能为 0"
+    },
+    {
+      "id": "ch05-manual",
+      "section": "5.2 · P8",
+      "kind": "error",
+      "title": "手动抛出 Exception",
+      "path": "PPT示例/ch05_2_p08_manual/ManualThrow.java",
+      "tags": [
+        "throw",
+        "throws",
+        "受检异常"
+      ],
+      "summary": "标题说在方法内捕获，但方法片段的异常处理尚未写完整。检查 testTry 的声明与方法体。",
+      "original": "public void testTry(int age){\n    if(age<0)\n    throw new Exception(“Age must be larger than 0”);\n    //创建一个异常类对象，并抛出\n    ……..\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P8",
+      "relatedFiles": [],
+      "points": [
+        "testTry 根据 age < 0 选择分支，0 不满足这个条件。",
+        "new Exception 构造带消息的受检异常，throw 负责把对象抛出。",
+        "调用处传入 -1。即使传入正数，编译器也会检查方法内的抛出路径。"
+      ],
+      "lineNotes": [
+        {
+          "to": 3,
+          "text": "testTry 根据 age < 0 选择分支，0 不满足这个条件。",
+          "from": 2
+        },
+        {
+          "to": 4,
+          "text": "new Exception 构造带消息的受检异常，throw 负责把对象抛出。",
+          "from": 4
+        },
+        {
+          "to": 9,
+          "text": "调用处传入 -1。即使传入正数，编译器也会检查方法内的抛出路径。",
+          "from": 8
+        }
+      ],
+      "pitfall": "选择在方法头声明 throws Exception 时，调用方也要捕获或继续声明。",
+      "relatedIds": [
+        "ch05-select"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "改用半角双引号、删除占位省略号，补外层类和负数测试入口；保留受检异常未处理的问题。",
+      "solution": "public class ManualThrow {\n    public void testTry(int age) {\n        try {\n            if (age < 0)\n                throw new Exception(\"Age must be larger than 0\");\n        } catch (Exception e) {\n            System.out.println(e.getMessage());\n        }\n    }\n\n    public static void main(String[] args) {\n        new ManualThrow().testTry(-1);\n    }\n}\n",
+      "hints": [
+        "分清创建异常和处理异常。",
+        "Exception 是受检异常。",
+        "把可能抛出的代码放入 try，在 catch 中打印消息。"
+      ],
+      "output": "ManualThrow.java:4: 错误: 未报告的异常错误Exception; 必须对其进行捕获或声明以便抛出\n        throw new Exception(\"Age must be larger than 0\");\n        ^\n1 个错误",
+      "solutionOutput": "Age must be larger than 0"
+    },
+    {
+      "id": "ch05-order",
+      "section": "5.2 · P13",
+      "kind": "error",
+      "title": "父类处理块遮住子类",
+      "path": "PPT示例/ch05_2_p13_order/CatchOrder.java",
+      "tags": [
+        "异常捕获顺序",
+        "ArithmeticException",
+        "Exception"
+      ],
+      "summary": "先后两个 catch 看似各处理一种异常，为什么编译器不允许这样写？",
+      "original": "public void testTry(int age){\n    try{\n        if(age<0)\n        throw new ArithmeticException (“Age must be larger than 0”);\n        //创建一个异常类对象，并抛出\n        ……..\n    }catch(Exception ex){\n        System.out.println(“父类Exception”);\n    }catch(ArithmeticException ex){\n        System.out.println(“子类ArithmeticException”);\n    }\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P13",
+      "relatedFiles": [],
+      "points": [
+        "负数触发手动创建的 ArithmeticException。",
+        "Exception 是 ArithmeticException 的父类，先写在这里会覆盖所有算术异常。",
+        "第二个 catch 没有机会再匹配。调整时连同对应的输出语句一起移动。"
+      ],
+      "lineNotes": [
+        {
+          "to": 5,
+          "text": "负数触发手动创建的 ArithmeticException。",
+          "from": 3
+        },
+        {
+          "to": 8,
+          "text": "Exception 是 ArithmeticException 的父类，先写在这里会覆盖所有算术异常。",
+          "from": 7
+        },
+        {
+          "to": 10,
+          "text": "第二个 catch 没有机会再匹配。调整时连同对应的输出语句一起移动。",
+          "from": 9
+        }
+      ],
+      "pitfall": "换测试数据不能消除这个编译错误；检查的是处理分支之间的继承关系。",
+      "relatedIds": [],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "替换排版引号、删除省略号，补外层类和 main，保留课堂反例的 catch 顺序。",
+      "solution": "public class CatchOrder {\n    public void testTry(int age){\n        try{\n            if(age<0)\n            throw new ArithmeticException (\"Age must be larger than 0\");\n            //创建一个异常类对象，并抛出\n        }catch(ArithmeticException ex){\n            System.out.println(\"子类ArithmeticException\");\n        }catch(Exception ex){\n            System.out.println(\"父类Exception\");\n        }\n    }\n\n    public static void main(String[] args) {\n        new CatchOrder().testTry(-1);\n    }\n}\n",
+      "hints": [
+        "先看两个 catch 的形参类型。",
+        "列出 ArithmeticException 的父类。",
+        "子类处理块写在前面，父类兜底分支写在后面。"
+      ],
+      "output": "CatchOrder.java:9: 错误: 已捕获到异常错误ArithmeticException\n        }catch(ArithmeticException ex){\n         ^\n1 个错误",
+      "solutionOutput": "子类ArithmeticException"
+    },
+    {
+      "id": "ch05-pending",
+      "lessonTitle": "finally 修改变量会改变返回值吗？",
+      "lessonPages": "P15–16",
+      "section": "5.2 · P15",
+      "kind": "runnable",
+      "title": "执行 return 后先打印什么",
+      "path": "PPT示例/ch05_2_p15_pending/TryCatchReturnWithFinally.java",
+      "tags": [
+        "try",
+        "finally",
+        "return",
+        "局部变量"
+      ],
+      "summary": "先求 add(1, 2) 再拼接字符串，观察两行输出的先后。",
+      "original": "public class TryCatchReturnWithFinally {\n    public int add(int a, int b) {\n        int result;\n        try {\n            result = a + b;\n            return result;\n        } catch (Exception e) {\n            System.out.println(\"catch语句块\");\n        } finally {\n            System.out.println(\"finally语句块\");\n        }\n        return 0;\n    }\n    public static void main(String[] args) {\n        TryCatchReturnWithFinally test = new TryCatchReturnWithFinally();\n        System.out.println(\"和是\" + test.add(1, 2));\n    }\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P15",
+      "relatedFiles": [],
+      "points": [
+        "a + b 得到 3，return result 先算好待返回的 int 值，方法尚未离开。",
+        "进入 finally，先打印提示；本次没有异常，catch 不运行。",
+        "块后的 return 0 可供 catch 正常结束后使用；这次从 try 返回，不会执行它。",
+        "调用方拿到 3 才拼接“和是”并打印，因此这行出现在 finally 的提示之后。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "a + b 得到 3，return result 先算好待返回的 int 值，方法尚未离开。",
+          "from": 5
+        },
+        {
+          "to": 10,
+          "text": "进入 finally，先打印提示；本次没有异常，catch 不运行。",
+          "from": 9
+        },
+        {
+          "to": 12,
+          "text": "块后的 return 0 可供 catch 正常结束后使用；这次从 try 返回，不会执行它。",
+          "from": 12
+        },
+        {
+          "to": 16,
+          "text": "调用方拿到 3 才拼接“和是”并打印，因此这行出现在 finally 的提示之后。",
+          "from": 16
+        }
+      ],
+      "pitfall": "区分修改局部变量和在 finally 里执行新的 return。后者会改变原先的返回过程。 P17–18 的八种组合只需跟两步：先看 try 或匹配的 catch 是否已经选定返回值，再看 finally 是否自己 return。finally 正常结束就沿用原决定；它自己 return 则替换原决定。没有提前返回才执行块后的 return。",
+      "relatedIds": [
+        "ch05-reassign"
+      ],
+      "deterministic": true,
+      "output": "finally语句块\n和是3"
+    },
+    {
+      "id": "ch05-reassign",
+      "partOf": "ch05-pending",
+      "section": "5.2 · P16",
+      "kind": "runnable",
+      "title": "finally 改变量会改返回值吗",
+      "path": "PPT示例/ch05_2_p16_reassign/TryCatchReturnWithFinally.java",
+      "tags": [
+        "try",
+        "finally",
+        "return",
+        "局部变量"
+      ],
+      "summary": "与前一页只有一处关键差别：finally 内又给 result 赋值。",
+      "original": "public class TryCatchReturnWithFinally {\n    public int add(int a, int b) {\n        int result;\n        try {\n            result = a + b;\n            return result;\n        } catch (Exception e) {\n            System.out.println(\"catch语句块\");\n        } finally {\n            System.out.println(\"finally语句块\");\n            result = 5; //let's have a test\n        }\n        return 0;\n    }\n    public static void main(String[] args) {\n        TryCatchReturnWithFinally test = new TryCatchReturnWithFinally();\n        System.out.println(\"和是\" + test.add(1, 2));\n    }\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P16",
+      "relatedFiles": [],
+      "points": [
+        "a + b 得到 3，return result 先算好待返回的 int 值，方法尚未离开。",
+        "先打印提示，再将局部变量改成 5。此处没有新 return，不会替换已算好的 3。",
+        "块后的 return 0 可供 catch 正常结束后使用；这次从 try 返回，不会执行它。",
+        "调用方拿到 3 才拼接“和是”并打印，因此这行出现在 finally 的提示之后。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "a + b 得到 3，return result 先算好待返回的 int 值，方法尚未离开。",
+          "from": 5
+        },
+        {
+          "to": 11,
+          "text": "先打印提示，再将局部变量改成 5。此处没有新 return，不会替换已算好的 3。",
+          "from": 9
+        },
+        {
+          "to": 13,
+          "text": "块后的 return 0 可供 catch 正常结束后使用；这次从 try 返回，不会执行它。",
+          "from": 13
+        },
+        {
+          "to": 17,
+          "text": "调用方拿到 3 才拼接“和是”并打印，因此这行出现在 finally 的提示之后。",
+          "from": 17
+        }
+      ],
+      "pitfall": "区分修改局部变量和在 finally 里执行新的 return。后者会改变原先的返回过程。 P17–18 的八种组合只需跟两步：先看 try 或匹配的 catch 是否已经选定返回值，再看 finally 是否自己 return。finally 正常结束就沿用原决定；它自己 return 则替换原决定。没有提前返回才执行块后的 return。",
+      "relatedIds": [
+        "ch05-pending"
+      ],
+      "deterministic": true,
+      "output": "finally语句块\n和是3"
+    },
+    {
+      "id": "ch05-unreachable",
+      "section": "5.2 · P19",
+      "kind": "error",
+      "title": "块后的 return 可达吗",
+      "path": "PPT示例/ch05_2_p19_unreachable/ReturnAfterTry.java",
+      "tags": [
+        "不可达语句",
+        "return",
+        "finally",
+        "Scanner"
+      ],
+      "summary": "文件存在和不存在时各从哪个位置返回？用这两条路径判断末行是否合法。",
+      "original": "public int add(int a, int b) {\n    int result;\n    try {\n        result = a + b;\n\n        System.out.println(\"try开头\");\n        String filePath = \"D:\\\\eclipse-workspace\n        File f = new File(filePath);\n        Scanner scanner = new Scanner(f);\n\n        return result;\n    } catch (Exception e) {\n        System.out.println(\"catch语句块\");\n        return 5;    //let's have a test\n    } finally {\n        System.out.println(\"finally语句块\");\n        result = 5; //let's have a test\n    }\n    return 0;\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P19",
+      "relatedFiles": [
+        "PPT示例/ch05_2_p19_unreachable/Students.txt"
+      ],
+      "points": [
+        "尝试打开同目录的 Students.txt。文件不存在时，在 Scanner 构造处跳转到 catch。",
+        "正常则准备返回 result 的值 3；异常则准备返回 5。",
+        "finally 修改的是局部变量，未提供新的出口。此前两条路径都确定返回，末尾的 return 0 不可达。"
+      ],
+      "lineNotes": [
+        {
+          "to": 13,
+          "text": "尝试打开同目录的 Students.txt。文件不存在时，在 Scanner 构造处跳转到 catch。",
+          "from": 10
+        },
+        {
+          "to": 18,
+          "text": "正常则准备返回 result 的值 3；异常则准备返回 5。",
+          "from": 15
+        },
+        {
+          "to": 23,
+          "text": "finally 修改的是局部变量，未提供新的出口。此前两条路径都确定返回，末尾的 return 0 不可达。",
+          "from": 19
+        }
+      ],
+      "pitfall": "本题看的是所有正常离开 try 或 catch 的路径。不能泛化成“有过一次 return 就不能在末尾再写”。",
+      "relatedIds": [
+        "ch05-reader"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "原图路径被裁切，原文保留可见部分；补成同目录的 Students.txt，添加导入、类、入口和样例文件。答案另补关闭 Scanner。",
+      "solution": "import java.io.*;\nimport java.util.*;\n\npublic class ReturnAfterTry {\n    public int add(int a, int b) {\n        int result;\n        try {\n            result = a + b;\n\n            System.out.println(\"try开头\");\n            String filePath = \"Students.txt\";\n            File f = new File(filePath);\n            Scanner scanner = new Scanner(f);\n            scanner.close();\n\n            return result;\n        } catch (Exception e) {\n            System.out.println(\"catch语句块\");\n            return 5;    //let's have a test\n        } finally {\n            System.out.println(\"finally语句块\");\n            result = 5; //let's have a test\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(new ReturnAfterTry().add(1, 2));\n    }\n}\n",
+      "hints": [
+        "分别画出成功打开文件和失败的路径。",
+        "finally 里只有赋值，没改写返回过程。",
+        "删除两条返回路径之后不可到达的 return 0；并记得关闭打开的文件。"
+      ],
+      "output": "ReturnAfterTry.java:23: 错误: 无法访问的语句\n        return 0;\n        ^\n1 个错误",
+      "solutionOutput": "try开头\nfinally语句块\n3"
+    },
+    {
+      "id": "ch05-reader",
+      "section": "5.2 · P23",
+      "kind": "runnable",
+      "title": "读取文件并向上声明 IOException",
+      "path": "PPT示例/ch05_2_p23_reader/ReadFirstLine.java",
+      "tags": [
+        "throws",
+        "FileReader",
+        "BufferedReader",
+        "IOException"
+      ],
+      "summary": "同目录的 Students.txt 有两行。先推断打印几行，再试着在副本中将文件名改为不存在的名字。",
+      "original": "static void read()  throws IOException\n{\n    FileReader fin = new FileReader(\"Students.txt\");\n    BufferedReader in = new BufferedReader(fin);\n    String line = in.readLine();\n    System.out.println(line);\n    in.close();\n    fin.close();\n}\npublic static void main(String[] args)\n{\n    try{\n        对象名.read();\n    }\n    catch(IOException e){\n        System.out.println(e);\n    }\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P23",
+      "relatedFiles": [
+        "PPT示例/ch05_2_p23_reader/Students.txt"
+      ],
+      "points": [
+        "read 声明可能抛出 IOException。FileReader 构造时尝试打开相对于运行目录的文件。",
+        "BufferedReader 包装字符流。readLine 只调用一次，所以只打印 Alice 95。",
+        "正常读完后关闭流。如果前面已经抛出异常，这两行可能被跳过。",
+        "main 捕获 read 传来的 IOException，包括它的子类 FileNotFoundException。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "read 声明可能抛出 IOException。FileReader 构造时尝试打开相对于运行目录的文件。",
+          "from": 4
+        },
+        {
+          "to": 9,
+          "text": "BufferedReader 包装字符流。readLine 只调用一次，所以只打印 Alice 95。",
+          "from": 7
+        },
+        {
+          "to": 11,
+          "text": "正常读完后关闭流。如果前面已经抛出异常，这两行可能被跳过。",
+          "from": 10
+        },
+        {
+          "to": 19,
+          "text": "main 捕获 read 传来的 IOException，包括它的子类 FileNotFoundException。",
+          "from": 15
+        }
+      ],
+      "pitfall": "声明 throws 不会创建异常；正常读到一行时不进入 catch。",
+      "relatedIds": [
+        "ch05-file-catch",
+        "ch05-loader"
+      ],
+      "deterministic": true,
+      "modified": true,
+      "modNote": "为片段补导入和外层类，原页的“对象名.read()”改为同类静态调用 read()，另附两行数据。",
+      "output": "Alice 95"
+    },
+    {
+      "id": "ch05-file-catch",
+      "section": "5.2 · P24",
+      "kind": "runnable",
+      "title": "文件不存在和其他读写失败",
+      "path": "PPT示例/ch05_2_p24_file_catch/ReadFileCatch.java",
+      "tags": [
+        "FileNotFoundException",
+        "IOException",
+        "多重捕获"
+      ],
+      "summary": "打开文件和读取一行都可能失败，观察两段 catch 各自处理什么。",
+      "original": "try{\n    FileReader  fin = new FileReader(\"Students.txt\");\n    BufferedReader  in = new BufferedReader(fin);\n    String line = in.readLine();\n    System.out.println(line);\n    in.close();\n    fin.close();\n}catch(FileNotFoundException e) {          // FileReader(“Students.txt”)产生\n    System.out.println(e);\n}catch(IOException e) {          // in.readLine()产生\n    System.out.println(e);\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P24",
+      "relatedFiles": [
+        "PPT示例/ch05_2_p24_file_catch/Students.txt"
+      ],
+      "points": [
+        "FileReader 打开文件，BufferedReader 读首行，打印后关闭。",
+        "打开文件时若抛出 FileNotFoundException，命中第一个处理块，不进入第二个。",
+        "其余匹配 IOException 的读写错误由第二个分支处理。"
+      ],
+      "lineNotes": [
+        {
+          "to": 11,
+          "text": "FileReader 打开文件，BufferedReader 读首行，打印后关闭。",
+          "from": 5
+        },
+        {
+          "to": 14,
+          "text": "打开文件时若抛出 FileNotFoundException，命中第一个处理块，不进入第二个。",
+          "from": 12
+        },
+        {
+          "to": 17,
+          "text": "其余匹配 IOException 的读写错误由第二个分支处理。",
+          "from": 15
+        }
+      ],
+      "pitfall": "P24 课堂问题：把两个 catch 交换会怎样？IOException 会先接住它的子类 FileNotFoundException，后一个处理块就无法到达，编译失败。",
+      "relatedIds": [
+        "ch05-reader"
+      ],
+      "deterministic": true,
+      "modified": true,
+      "modNote": "在原 try-catch 外补导入、类和 main，配套 Students.txt。行尾说明移动到各自 catch 下一行。",
+      "output": "Alice 95"
+    },
+    {
+      "id": "ch05-loader",
+      "section": "5.2 · P25-26",
+      "kind": "runnable",
+      "title": "读取成绩文件：内层捕获与 throws 并存",
+      "path": "PPT示例/ch05_2_p25_loader/ScoreReport.java",
+      "tags": [
+        "ScoreReport",
+        "ScoreLoader",
+        "文件读取",
+        "异常传递"
+      ],
+      "summary": "选择配套的 ScoreLoader.java 对照入口。先运行两行数据，再将 fileLocation 改成不存在的文件，观察谁会打印异常。",
+      "original": "public class ScoreLoader {\n\n    public static void readfile(String filename) throws FileNotFoundException {    //catch、throws同时用测试\n        try {\n            ArrayList<String> lineList=new ArrayList<>();\n            Scanner scanner = new Scanner(new File(filename));\n            scanner.useDelimiter(System.getProperty(\"line.separator\"));\n            while (scanner.hasNext()) {\n                String line = scanner.next();\n                System.out.println(line);\n                lineList.add(line);\n            }\n\n            scanner.close();\n\n        } catch (FileNotFoundException e) {\n            System.out.println(\"readfile内的catch\");\n            System.out.println(e);\n        } catch (ArithmeticException e) { //只保留ArithmeticException会触发readfile调用方来处理FileNotFoundException\n            System.out.println(\"readfile内的catch\");\n            System.out.println(e);\n        }\n    }\n\npublic class ScoreReport {\n    public static void main(String[] args) {\n        ScoreLoader sl = new ScoreLoader();\n        String fileLocation=\"bin/file/student_score.txt\";\n\n        try {\n            ScoreLoader.readfile(fileLocation);\n        } catch (FileNotFoundException e) {\n            System.out.println(\"main中的catch\");\n            System.out.println(e);\n        }",
+      "sourceNote": "5.2、异常处理机制.pdf · P25-26",
+      "relatedFiles": [
+        "PPT示例/ch05_2_p25_loader/ScoreLoader.java",
+        "PPT示例/ch05_2_p25_loader/bin/file/student_score.txt"
+      ],
+      "points": [
+        "构造 sl 后没有通过它调用任何方法。fileLocation 是从程序运行目录算起的相对路径。",
+        "静态调用 ScoreLoader.readfile。其签名声明了 throws FileNotFoundException，即使方法内部也会捕获，编译器仍要求调用端处理。",
+        "内层处理后没有再次 throw 时，这里不会打印。仅保留内层 ArithmeticException 分支且输入文件不存在时，这里才接到文件异常。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "构造 sl 后没有通过它调用任何方法。fileLocation 是从程序运行目录算起的相对路径。",
+          "from": 5
+        },
+        {
+          "to": 8,
+          "text": "静态调用 ScoreLoader.readfile。其签名声明了 throws FileNotFoundException，即使方法内部也会捕获，编译器仍要求调用端处理。",
+          "from": 7
+        },
+        {
+          "to": 11,
+          "text": "内层处理后没有再次 throw 时，这里不会打印。仅保留内层 ArithmeticException 分支且输入文件不存在时，这里才接到文件异常。",
+          "from": 9
+        }
+      ],
+      "pitfall": "P25–26 对照：保留 throws 并不表示每次都会向上传递。若内层只捕获 ArithmeticException，找不到文件时，FileNotFoundException 就会传到调用者。",
+      "relatedIds": [
+        "ch05-checked"
+      ],
+      "deterministic": true,
+      "modified": true,
+      "modNote": "按 P25 的两个 public 类拆成同目录文件并补导入；保留原路径，附两行数据。截图未显示 ScoreLoader 类末尾、ScoreReport 的 main 及类末尾的右花括号，运行版已补齐。",
+      "output": "Alice 95\nBob 80"
+    },
+    {
+      "id": "ch05-select",
+      "section": "5.3 · P29",
+      "kind": "runnable",
+      "title": "从 50 人中选出 51 人",
+      "path": "PPT示例/ch05_3_p29_select/Test.java",
+      "tags": [
+        "自定义异常",
+        "SelectingException",
+        "IOException",
+        "super"
+      ],
+      "summary": "定义一个受检异常，分别测试等于人数上限和超出一人的情况。",
+      "original": "class SelectingException extends IOException\n{\n    public SelectingException(){};\n    public SelectingException(String msg){\n        super(msg);\n    }\n}\npublic void select(int aCount) throws SelectingException\n{\n    if(aCount>totalCount) {\n        throw new SelectingException(\n        \"无法从\"+totalCount+\"名同学中选出\"+aCount+\"名同学\");\n    }\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P29",
+      "relatedFiles": [],
+      "points": [
+        "SelectingException 继承 IOException，属于受检异常。带参构造器调用 super(msg)，父类负责保存提示。",
+        "总人数为 50。select 声明 throws；只有请求数严格大于总人数才执行 throw，消息拼入两个数值。",
+        "第一次请求正好 50 人，正常返回；第二次请求 51 人，控制权交给 catch。",
+        "getMessage 取出构造时传入的文字，而直接打印 e 会多出异常类名。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "SelectingException 继承 IOException，属于受检异常。带参构造器调用 super(msg)，父类负责保存提示。",
+          "from": 3
+        },
+        {
+          "to": 18,
+          "text": "总人数为 50。select 声明 throws；只有请求数严格大于总人数才执行 throw，消息拼入两个数值。",
+          "from": 12
+        },
+        {
+          "to": 27,
+          "text": "第一次请求正好 50 人，正常返回；第二次请求 51 人，控制权交给 catch。",
+          "from": 23
+        },
+        {
+          "to": 29,
+          "text": "getMessage 取出构造时传入的文字，而直接打印 e 会多出异常类名。",
+          "from": 28
+        }
+      ],
+      "pitfall": "throws 后接异常类型，throw 后接一个异常对象。不能将二者互换。",
+      "relatedIds": [
+        "ch05-divide"
+      ],
+      "deterministic": true,
+      "modified": true,
+      "modNote": "补导入和 Test 类，设 totalCount 为 50；增加两次边界调用、成功提示和异常捕获。",
+      "output": "选取 50 人成功\n无法从50名同学中选出51名同学"
+    },
+    {
+      "id": "ch05-divide",
+      "section": "5.3 · P30-31",
+      "kind": "runnable",
+      "title": "自定义数值越界异常",
+      "path": "PPT示例/ch05_3_p30_divide/RangeCheck.java",
+      "tags": [
+        "NumberRangeException",
+        "double",
+        "Infinity",
+        "NaN",
+        "throw"
+      ],
+      "summary": "按课件保留无参 divide()，依次尝试 12/6、101/6、1/0 和 0/0。",
+      "original": "class NumberRangeException extends Exception(或者其他类)\n{\n    NumberRangeException(String msg)\n    {\n        super(msg);\n    }\n}\n\npublic double divide( ) throws NumberRangeException\n{\n    double answer=0;\n    if ((d1 < 0) || (d1 > 100) ||(d2 < 0) || (d2 > 100)){\n        NumberRangeException ee = new NumberRangeException\n        (“输入的数字不在指定的范围！请重新输入。”);\n        throw ee;\n    }\n    answer=d1/d2;\n    return answer;\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P30-31",
+      "relatedFiles": [],
+      "points": [
+        "NumberRangeException 继承 Exception，自定义构造器把消息交给父类。",
+        "无参方法读取对象的 d1 和 d2。任一值小于 0 或大于 100 都进入异常分支。",
+        "先构造 ee 再抛出。合法数值执行 double 除法，1/0 和 0/0 在这里分别给出 Infinity 与 NaN。",
+        "每轮赋给两个字段后调用 divide；catch 放在循环内部，一组超范围不会妨碍下一组。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "NumberRangeException 继承 Exception，自定义构造器把消息交给父类。",
+          "from": 1
+        },
+        {
+          "to": 15,
+          "text": "无参方法读取对象的 d1 和 d2。任一值小于 0 或大于 100 都进入异常分支。",
+          "from": 10
+        },
+        {
+          "to": 20,
+          "text": "先构造 ee 再抛出。合法数值执行 double 除法，1/0 和 0/0 在这里分别给出 Infinity 与 NaN。",
+          "from": 16
+        },
+        {
+          "to": 33,
+          "text": "每轮赋给两个字段后调用 divide；catch 放在循环内部，一组超范围不会妨碍下一组。",
+          "from": 24
+        }
+      ],
+      "pitfall": "原题范围检查允许 0。与 5.2 P7 的整数除零对照，不要把浮点除法的结果当作 ArithmeticException。",
+      "relatedIds": [
+        "ch05-auto",
+        "ch05-gui",
+        "ch05-select"
+      ],
+      "deterministic": true,
+      "modified": true,
+      "modNote": "去掉说明文字“(或者其他类)”，将排版引号改为半角；补成员变量、外层类、四组输入与调用端捕获。",
+      "output": "2.0\n输入的数字不在指定的范围！请重新输入。\nInfinity\nNaN"
+    },
+    {
+      "id": "ch05-gui",
+      "section": "5.3 · P32-33",
+      "kind": "runnable",
+      "title": "AWT 除法器与两类输入异常",
+      "path": "PPT示例/ch05_3_p32_gui/ExceptionDemo.java",
+      "tags": [
+        "AWT",
+        "ActionListener",
+        "NumberFormatException",
+        "NumberRangeException",
+        "GUI"
+      ],
+      "summary": "在两个输入框中填入数值后点“计算”，观察中间的结果标签。用 a、101 和 0 分别检查格式、范围和除数边界。",
+      "original": "import java.awt.*;\nimport java.awt.event.*;\npublic class ExceptionDemo extends Frame implements ActionListener\n{    Label L1,L2;\n    TextField tf1, tf2;\n    String answerStr;\n    double d1,d2;\n    ExceptionDemo(String title){\n        L1=new Label(\"请输入0到100之间的整数\");\n        Panel p=new Panel();\n        p.add(L1,BorderLayout.NORTH);\n        tf1 = new TextField(6);\n        p.add(tf1,BorderLayout.CENTER);\n        tf2 = new TextField(6);\n        p.add(tf2,BorderLayout.SOUTH);\n        L2=new Label(\" 两数相除的结果：  \");\n        add(p,BorderLayout.NORTH);\n        add(L2,BorderLayout.CENTER);\n        Button b=new Button(\"计算\");\n        add(b,BorderLayout.SOUTH);\n        setSize(400,400);\n        setVisible(true);\n        b.addActionListener(this);\n        //addActionListener(this);\n    }\n    public static void main(String[] args){\n        ExceptionDemo ed=\n        new ExceptionDemo(\"Exception\");\n    }\n\nclass NumberRangeException extends Exception\n{\n    NumberRangeException(String msg)\n    {super(msg);}\n}\npublic double divide (double d1,double d2 ) throws NumberRangeException\n{\n    double answer=0;\n    if ((d1 < 0) || (d1 > 100) ||(d2 < 0) || (d2 > 100))\n    {    NumberRangeException ee = new  NumberRangeException\n        (“输入的数字不在指定的范围！请重新输入。\");\n        throw  ee;\n    }\n    answer=d1/d2;\n    return answer;\n}\npublic void actionPerformed(ActionEvent evt)\n{\n    try {\n        d1=Double.valueOf(tf1.getText( )).doubleValue( );\n        d2=Double.valueOf(tf2.getText( )).doubleValue( );\n        double r=divide (d1,d2);\n        L2.setText(String.valueOf(r));\n    } catch(NumberFormatException e){\n        answerStr=\"输入的必须是数字\";\n        L2.setText(answerStr);\n    } catch (NumberRangeException ee){\n        answerStr = ee.getMessage( );\n        L2.setText(answerStr);\n    }\n}",
+      "sourceNote": "5.2、异常处理机制.pdf · P32-33",
+      "relatedFiles": [],
+      "points": [
+        "Frame 同时实现 ActionListener。两个文本框保存输入，L2 是显示计算结果或错误消息的标签。",
+        "Panel 默认使用 FlowLayout；给 add 传方位不会把面板自动改成 BorderLayout。外层 Frame 才按北、中、南组织组件。",
+        "额外的 WindowAdapter 负责关闭窗口；按钮用 this 注册当前窗体接收事件。",
+        "内部类 NumberRangeException 继承 Exception，构造器转交提示文字。",
+        "双参数 divide 先检查范围，不越界才用 double 求商。检查没有排除 0。",
+        "点击按钮读取两个文本框，用 Double.valueOf 转成数值。虽然标签提示整数，但小数 2.5 也能通过。",
+        "格式错误先触发 NumberFormatException；数值可解析但超范围时由自定义异常分支处理。两种情况均更新 L2。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "Frame 同时实现 ActionListener。两个文本框保存输入，L2 是显示计算结果或错误消息的标签。",
+          "from": 3
+        },
+        {
+          "to": 19,
+          "text": "Panel 默认使用 FlowLayout；给 add 传方位不会把面板自动改成 BorderLayout。外层 Frame 才按北、中、南组织组件。",
+          "from": 9
+        },
+        {
+          "to": 28,
+          "text": "额外的 WindowAdapter 负责关闭窗口；按钮用 this 注册当前窗体接收事件。",
+          "from": 22
+        },
+        {
+          "to": 40,
+          "text": "内部类 NumberRangeException 继承 Exception，构造器转交提示文字。",
+          "from": 36
+        },
+        {
+          "to": 50,
+          "text": "双参数 divide 先检查范围，不越界才用 double 求商。检查没有排除 0。",
+          "from": 41
+        },
+        {
+          "to": 58,
+          "text": "点击按钮读取两个文本框，用 Double.valueOf 转成数值。虽然标签提示整数，但小数 2.5 也能通过。",
+          "from": 52
+        },
+        {
+          "to": 65,
+          "text": "格式错误先触发 NumberFormatException；数值可解析但超范围时由自定义异常分支处理。两种情况均更新 L2。",
+          "from": 59
+        }
+      ],
+      "pitfall": "反馈在窗口里，不在控制台。1 除以 0 显示 Infinity，0 除以 0 显示 NaN。",
+      "relatedIds": [
+        "ch05-divide",
+        "ch05-number"
+      ],
+      "deterministic": false,
+      "modified": true,
+      "modNote": "合并两页，补最后的类右花括号、修正消息开头的弯引号，并用传统 WindowAdapter 支持关闭。课件标题参数未使用，仍保留原行为。",
+      "gui": true,
+      "output": "12 / 6 ：2.0\na / 6 ：输入的必须是数字\n101 / 1 ：输入的数字不在指定的范围！请重新输入。\n1 / 0 ：Infinity\n0 / 0 ：NaN\n2.5 / 1 ：2.5"
+    }
+  ]
+}

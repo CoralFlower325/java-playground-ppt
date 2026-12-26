@@ -1,0 +1,2372 @@
+{
+  "id": "ch06",
+  "title": "第 6 章 · 图形用户接口 GUI",
+  "subtitle": "6.4–6.5 AWT 组件与布局、事件处理、Swing",
+  "examples": [
+    {
+      "id": "ch06-p031",
+      "partOf": "ch06-p035",
+      "section": "6.4 · P31",
+      "title": "Component：位置、尺寸与可见性",
+      "path": "PPT示例/ch06_4_p031_ComponentDemo/ComponentDemo.java",
+      "tags": [
+        "Component",
+        "Canvas",
+        "setSize"
+      ],
+      "summary": "用具体子类演示抽象组件提供的三个方法。",
+      "points": [
+        "Component 是抽象类，可让它的引用指向 Canvas 对象。",
+        "先设相对于父组件的位置，再传宽度与高度。",
+        "隐藏组件不会清除尺寸和位置，可分别读回这些属性。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "Component 是抽象类，可让它的引用指向 Canvas 对象。",
+          "from": 6
+        },
+        {
+          "to": 8,
+          "text": "先设相对于父组件的位置，再传宽度与高度。",
+          "from": 7
+        },
+        {
+          "to": 12,
+          "text": "隐藏组件不会清除尺寸和位置，可分别读回这些属性。",
+          "from": 9
+        }
+      ],
+      "pitfall": "组件可见标志为 true 也不代表它已出现在屏幕上，仍需可显示的父容器。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p056"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "6、图形用户接口GUI.pdf · P31",
+      "original": "public abstract class Component extends Object\n    implements ImageObserver, MenuContainer, Serializable\n{\n    public void setLocation(int x, int y)               // 设置组件位置\n    public void setSize(int width, int height)          // 设置组件的宽度和高度\n    public void setVisible(boolean b)                   // 设置组件是否显示\n    ……..\n}",
+      "output": "12,24\n100x50\nfalse",
+      "modified": true,
+      "modNote": "按课件声明节选补成独立示例，使用 JDK 中的实际类。"
+    },
+    {
+      "id": "ch06-p034",
+      "partOf": "ch06-p035",
+      "section": "6.4 · P34",
+      "title": "手形光标",
+      "path": "PPT示例/ch06_4_p034_CursorDemo/CursorDemo.java",
+      "tags": [
+        "Button",
+        "Cursor"
+      ],
+      "summary": "把鼠标从窗口空白处移到按钮上，比较指针形状。",
+      "points": [
+        "new Button 设置按钮标题。",
+        "getPredefinedCursor 按常量取系统光标，setCursor 只改变指针移到该组件时的形状。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "new Button 设置按钮标题。",
+          "from": 8
+        },
+        {
+          "to": 9,
+          "text": "getPredefinedCursor 按常量取系统光标，setCursor 只改变指针移到该组件时的形状。",
+          "from": 9
+        }
+      ],
+      "pitfall": "只给按钮设光标，不会更改整个窗口。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p031",
+        "ch06-p035"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P34",
+      "original": "Button b=new Button(“Hand cursor”);\nb.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));",
+      "output": "预期窗口（未实机操作）：移到 Hand cursor 按钮上时，光标切换为手形。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。将原文弯引号改成英文双引号。"
+    },
+    {
+      "id": "ch06-p035",
+      "lessonTitle": "Button：文字、光标与尺寸",
+      "lessonPages": "P31, P34–35",
+      "section": "6.4 · P35",
+      "title": "按钮文字和尺寸",
+      "path": "PPT示例/ch06_4_p035_ButtonSizeDemo/ButtonSizeDemo.java",
+      "tags": [
+        "Button",
+        "Dimension"
+      ],
+      "summary": "分别修改和读取两个按钮的标题，比较尺寸设置方法。",
+      "points": [
+        "b 和 b1 是两个按钮。b.setLabel(\"Cancel\") 不影响 b1。",
+        "getLabel() 读取第二个按钮的标题。注释中 setPreferredSize 向布局管理器建议尺寸；setBounds 一次设定位置和大小，适合父容器使用空布局时。"
+      ],
+      "lineNotes": [
+        {
+          "to": 10,
+          "text": "b 和 b1 是两个按钮。b.setLabel(\"Cancel\") 不影响 b1。",
+          "from": 8
+        },
+        {
+          "to": 15,
+          "text": "getLabel() 读取第二个按钮的标题。注释中 setPreferredSize 向布局管理器建议尺寸；setBounds 一次设定位置和大小，适合父容器使用空布局时。",
+          "from": 11
+        }
+      ],
+      "pitfall": "原文的大小设置均已注释。在布局管理器下，实际大小可能由布局重新计算。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p034",
+        "ch06-p037"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P35",
+      "original": "Button b=new Button();\nButton b1=new Button(\"OK\");\nb.setLabel(\"Cancel\");\nSystem.out.println(b1.getLabel());\n//b.setPreferredSize(new Dimension(200, 50)); //\n//b.setBounds(10, 10, 100, 50);\n////b.setSize(new Dimension(50, 20)); // f.setLayout(null);\n////b.setLocation(20, 20);",
+      "output": "预期窗口（未实机操作）：显示 Cancel 和 OK 两个按钮，控制台打印 OK。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p037",
+      "section": "6.4 · P37",
+      "title": "文字与对齐",
+      "path": "PPT示例/ch06_4_p037_AlignDemo/AlignDemo.java",
+      "tags": [
+        "Label",
+        "对齐"
+      ],
+      "summary": "观察两行标签在同宽单元格中的不同对齐方式。",
+      "points": [
+        "setText 改第一个标签的文字，setAlignment(Label.RIGHT) 把它设为右对齐，常量值为 2。",
+        "第二次打印读的是 l2 的文本，和 l1 刚改过的文字无关。"
+      ],
+      "lineNotes": [
+        {
+          "to": 12,
+          "text": "setText 改第一个标签的文字，setAlignment(Label.RIGHT) 把它设为右对齐，常量值为 2。",
+          "from": 10
+        },
+        {
+          "to": 13,
+          "text": "第二次打印读的是 l2 的文本，和 l1 刚改过的文字无关。",
+          "from": 13
+        }
+      ],
+      "pitfall": "Label.RIGHT 控制内容在标签内部的位置，不决定标签在父容器中的位置。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p035",
+        "ch06-p038a"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P37",
+      "original": "Label l1=new Label();\nLabel l2=new Label(\"center aligned\",Label.CENTER);\nl1.setText(\"Right aligned\");\nl1.setAlignment(Label.RIGHT);\nSystem.out.println(l1.getAlignment());\nSystem.out.println(l2.getText());",
+      "output": "预期窗口（未实机操作）：第一行靠右，第二行居中。控制台分两行打印 2 和 center aligned。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p038a",
+      "partOf": "ch06-p039",
+      "section": "6.4 · P38",
+      "title": "两个独立复选框",
+      "path": "PPT示例/ch06_4_p038a_CheckBoxes/CheckBoxes.java",
+      "tags": [
+        "Checkbox",
+        "多选"
+      ],
+      "summary": "改变第二个复选框的文字和状态，检查第一个框是否受影响。",
+      "points": [
+        "给 cb1 起名不会默认勾选，所以 getState() 为假。",
+        "setLabel 改文字，setState(true) 改状态，彼此独立。"
+      ],
+      "lineNotes": [
+        {
+          "to": 10,
+          "text": "给 cb1 起名不会默认勾选，所以 getState() 为假。",
+          "from": 8
+        },
+        {
+          "to": 12,
+          "text": "setLabel 改文字，setState(true) 改状态，彼此独立。",
+          "from": 11
+        }
+      ],
+      "pitfall": "未指定 CheckboxGroup 时，两项互不排斥。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p038b",
+        "ch06-p039"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P38",
+      "original": "Checkbox cb1=new Checkbox(\"Married\");\nCheckbox cb2=new Checkbox();\nSystem.out.println(cb1.getState());\ncb2.setLabel(\"Single\");\ncb2.setState(true);",
+      "output": "预期窗口（未实机操作）：控制台打印 false。Married 未选中，Single 已选中，可以同时勾选。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p038b",
+      "partOf": "ch06-p039",
+      "section": "6.4 · P38",
+      "title": "用组切换选中项",
+      "path": "PPT示例/ch06_4_p038b_ChooseOne/ChooseOne.java",
+      "tags": [
+        "CheckboxGroup",
+        "单选"
+      ],
+      "summary": "将初始选中的 Left Justify 切换成 Center Justify。",
+      "points": [
+        "构造时都传 cbg，只有第一个初始值是 true。",
+        "== 比的是被选对象的引用；若仍是 cb1，组改选 cb2，原先选中的框自动取消。"
+      ],
+      "lineNotes": [
+        {
+          "to": 12,
+          "text": "构造时都传 cbg，只有第一个初始值是 true。",
+          "from": 8
+        },
+        {
+          "to": 14,
+          "text": "== 比的是被选对象的引用；若仍是 cb1，组改选 cb2，原先选中的框自动取消。",
+          "from": 13
+        }
+      ],
+      "pitfall": "组负责互斥，三个按钮仍需分别加入容器。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p038a",
+        "ch06-p039"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P38",
+      "original": "CheckboxGroup cbg=new\nCheckboxGroup();\nCheckbox cb1=new Checkbox(\"Left Justify\",true,cbg);\nCheckbox cb2=new Checkbox(\"Center Justify\",false,cbg);\nCheckbox cb3=new Checkbox(\"Right Justify\",false,cbg);\n…..\nif(cbg.getSelectedCheckbox()==cb1)\ncbg.setSelectedCheckbox(cb2);",
+      "output": "预期窗口（未实机操作）：三个选项只有 Center Justify 选中；选择右侧选项后中间项自动取消。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。移除省略号。"
+    },
+    {
+      "id": "ch06-p039",
+      "lessonPages": "P38–39",
+      "section": "6.4 · P39",
+      "title": "CheckDemo：多选和单选放在同一窗口",
+      "path": "PPT示例/ch06_4_p039_CheckDemo/CheckDemo.java",
+      "tags": [
+        "Checkbox",
+        "CheckboxGroup",
+        "Panel"
+      ],
+      "summary": "在同一个窗口对比独立复选和组内单选。",
+      "points": [
+        "super(title) 把标题交给父类；cb1.setLabel 为无标题的第一个框补上“体育”。",
+        "cb2.setState(true) 只选中“音乐”。四个复选框都没有组，可独立开关。",
+        "三个英文选项传入同一个 CheckboxGroup，由组保证互斥。两个 Panel 负责摆放，决定单选的是组。",
+        "CENTER 占剩余空间，SOUTH 放底部面板；最后设尺寸并显示。"
+      ],
+      "lineNotes": [
+        {
+          "to": 9,
+          "text": "super(title) 把标题交给父类；cb1.setLabel 为无标题的第一个框补上“体育”。",
+          "from": 4
+        },
+        {
+          "to": 15,
+          "text": "cb2.setState(true) 只选中“音乐”。四个复选框都没有组，可独立开关。",
+          "from": 10
+        },
+        {
+          "to": 23,
+          "text": "三个英文选项传入同一个 CheckboxGroup，由组保证互斥。两个 Panel 负责摆放，决定单选的是组。",
+          "from": 16
+        },
+        {
+          "to": 27,
+          "text": "CENTER 占剩余空间，SOUTH 放底部面板；最后设尺寸并显示。",
+          "from": 24
+        }
+      ],
+      "pitfall": "两个 Panel 管布局，只有 CheckboxGroup 管互斥。 原稿未处理关窗，请在工作台停止程序。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p038b"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P39",
+      "original": "import java.awt.*;\nclass CheckDemo extends Frame\n{  CheckDemo(String title)\n    {super(title);\n        Checkbox cb1 = new Checkbox();\n        Checkbox cb2 = new Checkbox(\"音乐\");\n        Checkbox cb3 = new Checkbox(\"科技\");\n        Checkbox cb4 = new Checkbox(\"金融\");\n        cb1.setLabel(\"体育\");\n        cb2.setState(true);\n        Panel p1 = new Panel();\n        p1.add(cb1);\n        p1.add(cb2);\n        p1.add(cb3);\n        p1.add(cb4);\n        CheckboxGroup cbg=new    CheckboxGroup();\n        Checkbox c1=new Checkbox( \"Left Justify\",true,cbg);\n        Checkbox c2=new Checkbox(\"Center Justify\",false,cbg);\n        Checkbox c3=new Checkbox(\"Right Justify\",false,cbg);\n        Panel p2=new Panel();\n        p2.add(c1);\n        p2.add(c2);\n        p2.add(c3);\n        add(p1,BorderLayout.CENTER);\n        add(p2,BorderLayout.SOUTH);\n        setSize(400,400);\n        setVisible(true);\n    }\n    public static void main(String[] args)\n    {\n        CheckDemo chd=new CheckDemo(\"check\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：上方“音乐”选中，可再选“体育”；下方初选 Left Justify，三个选项互斥。"
+    },
+    {
+      "id": "ch06-p040",
+      "partOf": "ch06-p041",
+      "section": "6.4 · P40",
+      "title": "Choice：在指定位置插入",
+      "path": "PPT示例/ch06_4_p040_CountryChoice/CountryChoice.java",
+      "tags": [
+        "Choice",
+        "insert"
+      ],
+      "summary": "观察下标 2 插入新项之前和之后的列表。",
+      "points": [
+        "四次 add 在末尾追加，getItemCount() 发生在插入之前。",
+        "insert 下标从 0 开始，原来第三项 Bahrain 向后移动。原页行末双短横之后是中文说明。"
+      ],
+      "lineNotes": [
+        {
+          "to": 13,
+          "text": "四次 add 在末尾追加，getItemCount() 发生在插入之前。",
+          "from": 9
+        },
+        {
+          "to": 14,
+          "text": "insert 下标从 0 开始，原来第三项 Bahrain 向后移动。原页行末双短横之后是中文说明。",
+          "from": 14
+        }
+      ],
+      "pitfall": "计数语句在插入之前执行，不能用它推断最终项数。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p041",
+        "ch06-p042"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P40",
+      "original": "Choice countries=new Choice();\ncountries.add(\"Albania\");\ncountries.add(\"Algeria\");\ncountries.add(\"Bahrain\");\ncountries.add(\"China\");\nSystem.out.println(countries.getItemCount());\ncountries.insert(\"Canada\",2);",
+      "output": "预期窗口（未实机操作）：控制台打印 4。展开可见 Albania、Algeria、Canada、Bahrain、China。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p041",
+      "lessonPages": "P40–41",
+      "section": "6.4 · P41",
+      "title": "ChoiceDemo：姓名与省份",
+      "path": "PPT示例/ch06_4_p041_ChoiceDemo/ChoiceDemo.java",
+      "tags": [
+        "Choice",
+        "TextField",
+        "Panel"
+      ],
+      "summary": "用面板将姓名文本框与省份下拉框组合成一行。",
+      "points": [
+        "TextField(10) 表示首选宽度约为 10 列，并不限制最多输入十个字符。",
+        "add 的先后次序决定菜单顺序，最后的“……”本身也是一个选项。",
+        "p1 按加入顺序排布标签、文本框和下拉框，整个面板作为一个组件放进窗口中央。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "TextField(10) 表示首选宽度约为 10 列，并不限制最多输入十个字符。",
+          "from": 7
+        },
+        {
+          "to": 23,
+          "text": "add 的先后次序决定菜单顺序，最后的“……”本身也是一个选项。",
+          "from": 10
+        },
+        {
+          "to": 29,
+          "text": "p1 按加入顺序排布标签、文本框和下拉框，整个面板作为一个组件放进窗口中央。",
+          "from": 24
+        }
+      ],
+      "pitfall": "Choice 只能选一个已有选项，不能输入新省份。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p040",
+        "ch06-p042"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P41",
+      "original": "import java.awt.*;\nclass ChoiceDemo extends Frame\n{\n    public ChoiceDemo(String title) {\n        super(title);\n        Label xm=new Label(\"姓名\");\n        TextField tf=new TextField(10);\n        Label sf=new Label(\"省份\");\n        Choice c=new Choice();\n        c.add(\"山东省\");\n        c.add(\"河北省\");\n        c.add(\"山西省\");\n        c.add(\"辽宁省\");\n        c.add(\"吉林省\");\n        c.add(\"黑龙江省\");\n        c.add(\"江苏省\");\n        c.add(\"浙江省\");\n        c.add(\"安徽省\");\n        c.add(\"福建省\");\n        c.add(\"江西省\");\n        c.add(\"河南省\");\n        c.add(\"……\");\n        Panel p1=new Panel();\n        p1.add(xm);\n        p1.add(tf);\n        p1.add(sf);\n        p1.add(c);\n        add(p1,BorderLayout.CENTER);\n        setSize(400,150);\n        setVisible(true);\n    }\n    public static void main (String[] args)\n    {\n        ChoiceDemo cd=new ChoiceDemo (“ChoiceDemo”);\n    }\n}",
+      "output": "预期窗口（未实机操作）：姓名框可输入；省份下拉框首项为山东省，最后一项是省略号。",
+      "modified": true,
+      "modNote": "修正入口中的弯引号，补充关闭监听器。"
+    },
+    {
+      "id": "ch06-p042",
+      "partOf": "ch06-p043",
+      "section": "6.4 · P42",
+      "title": "List：杂志列表",
+      "path": "PPT示例/ch06_4_p042_MagazineList/MagazineList.java",
+      "tags": [
+        "List",
+        "多选"
+      ],
+      "summary": "用 AWT 列表展示三种杂志并开启多选。",
+      "points": [
+        "三条杂志名按顺序加入，先统计已有条目。",
+        "setMultipleMode(true) 允许选中多个项目，但不会自动帮用户选中。"
+      ],
+      "lineNotes": [
+        {
+          "to": 12,
+          "text": "三条杂志名按顺序加入，先统计已有条目。",
+          "from": 8
+        },
+        {
+          "to": 13,
+          "text": "setMultipleMode(true) 允许选中多个项目，但不会自动帮用户选中。",
+          "from": 13
+        }
+      ],
+      "pitfall": "java.awt.List 是控件，和集合接口 java.util.List 同名。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p041",
+        "ch06-p043"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P42",
+      "original": "List magazines=new List();\nmagazines.add(\"bytes\");\nmagazines.add(\"Dr.Dobbs\");\nmagazines.add(\"JavaWorld\");\nSystem.out.println(magazines.getItemCount());\nmagazines.setMultipleMode(true);",
+      "output": "预期窗口（未实机操作）：控制台打印 3；可在列表中选择多种杂志。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p043",
+      "lessonPages": "P42–43",
+      "section": "6.4 · P43",
+      "title": "ListDemo：课程列表",
+      "path": "PPT示例/ch06_4_p043_ListDemo/ListDemo.java",
+      "tags": [
+        "List",
+        "课程列表"
+      ],
+      "summary": "缩小窗口，观察列表的滚动条及多选行为。",
+      "points": [
+        "通配导入的是 java.awt；这里的 List 是图形组件。若也导入 java.util.*，要写清 java.awt.List。",
+        "逐次 add 添加课程；空间不足时由组件负责滚动显示。",
+        "setMultipleMode(true) 开启多选，add(ls,BorderLayout.CENTER) 将列表填入中央区域。"
+      ],
+      "lineNotes": [
+        {
+          "to": 2,
+          "text": "通配导入的是 java.awt；这里的 List 是图形组件。若也导入 java.util.*，要写清 java.awt.List。",
+          "from": 2
+        },
+        {
+          "to": 15,
+          "text": "逐次 add 添加课程；空间不足时由组件负责滚动显示。",
+          "from": 7
+        },
+        {
+          "to": 18,
+          "text": "setMultipleMode(true) 开启多选，add(ls,BorderLayout.CENTER) 将列表填入中央区域。",
+          "from": 17
+        }
+      ],
+      "pitfall": "课程名称的前导空格会保留。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p042",
+        "ch06-p041"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P43",
+      "original": "import  java.awt.*;\nclass ListDemo extends Frame\n{  ListDemo(String title)\n    {  super(title);\n        List ls=new List();\n        ls.add(\"java语言\");\n        ls.add(\"C 语言\");\n        ls.add(\"操作系统\");\n        ls.add(\"编译原理\");\n        ls.add(\"系统结构\");\n        ls.add(\"数据结构\");\n        ls.add(\" C#\");\n        ls.add(\"数值分析\");\n        ls.add(“网络\");\n        //记录较多时，会根据大小自动添加滚动条\n        ls.setMultipleMode(true);\n        add(ls,BorderLayout.CENTER);\n        setSize(400,400);\n        setVisible(true);\n    }\n    public static void main(String[] args)\n    {   ListDemo lsd=new     ListDemo(\"List\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：列表中有九门课，最后一项是“网络”，允许多选。",
+      "modified": true,
+      "modNote": "修正“网络”的起始引号，补充关闭监听器。"
+    },
+    {
+      "id": "ch06-p044",
+      "partOf": "ch06-p045",
+      "section": "6.4 · P44",
+      "title": "Scrollbar：读取参数",
+      "path": "PPT示例/ch06_4_p044_BarValues/BarValues.java",
+      "tags": [
+        "Scrollbar",
+        "取值范围"
+      ],
+      "summary": "对照构造器与 setValues 的参数，计算滑块可到达的最大值。",
+      "points": [
+        "构造参数按方向、当前值、可见量、最小值、最大值传入。HORIZONTAL 的数值为 0。",
+        "五次读取顺序对应上述五项；可见量为 1，所以可拖到的最大值是 49。",
+        "sb2 先建竖直条再设四个数；注释给出的另一种设置会将当前值设为 20。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "构造参数按方向、当前值、可见量、最小值、最大值传入。HORIZONTAL 的数值为 0。",
+          "from": 7
+        },
+        {
+          "to": 13,
+          "text": "五次读取顺序对应上述五项；可见量为 1，所以可拖到的最大值是 49。",
+          "from": 9
+        },
+        {
+          "to": 17,
+          "text": "sb2 先建竖直条再设四个数；注释给出的另一种设置会将当前值设为 20。",
+          "from": 14
+        }
+      ],
+      "pitfall": "最大有效值是最大值减去可见量：50 − 1 = 49。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p045"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P44",
+      "original": "Scrollbar sb=new Scrollbar(Scrollbar.HORIZONTAL,0,1,0,50);\n//sb.setPreferredSize(new Dimension(200, 20));\nSystem.out.println(sb.getOrientation());\nSystem.out.println(sb.getValue());\nSystem.out.println(sb.getVisibleAmount());\nSystem.out.println(sb.getMinimum());\nSystem.out.println(sb.getMaximum());\nScrollbar sb2=new Scrollbar(Scrollbar.VERTICAL);\n//sb2.setPreferredSize(new Dimension(20, 200));\nsb2.setValues(0,1,0,50);\n//sb2.setValues(20,1,0,50);",
+      "output": "预期窗口（未实机操作）：上方横条，右侧竖条。控制台依次打印 0、0、1、0、50。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p045",
+      "lessonPages": "P44–45",
+      "section": "6.4 · P45",
+      "title": "ScrollDemo：横竖两个滚动条",
+      "path": "PPT示例/ch06_4_p045_ScrollDemo/ScrollDemo.java",
+      "tags": [
+        "Scrollbar",
+        "BorderLayout"
+      ],
+      "summary": "在窗体的北区和东区放置两个滚动条。",
+      "points": [
+        "横条由构造器一次设置范围。五个 get 分别读取方向、当前值、可见量和上下界。",
+        "竖条先指定方向，再用 setValues 填值。控制台只打印了横条的参数。",
+        "NORTH 放横条，EAST 放竖条。没有注册调整监听器，拖动时不会自动再打印。"
+      ],
+      "lineNotes": [
+        {
+          "to": 11,
+          "text": "横条由构造器一次设置范围。五个 get 分别读取方向、当前值、可见量和上下界。",
+          "from": 6
+        },
+        {
+          "to": 13,
+          "text": "竖条先指定方向，再用 setValues 填值。控制台只打印了横条的参数。",
+          "from": 12
+        },
+        {
+          "to": 15,
+          "text": "NORTH 放横条，EAST 放竖条。没有注册调整监听器，拖动时不会自动再打印。",
+          "from": 14
+        }
+      ],
+      "pitfall": "需要使用 AdjustmentListener 才能跟踪拖动事件。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p044"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P45",
+      "original": "import java.awt.*;\nclass ScrollDemo extends Frame\n{  ScrollDemo(String title)\n    {super(title);\n        Scrollbar sb=new Scrollbar(Scrollbar.HORIZONTAL,0,1,0,50);\n        System.out.println(sb.getOrientation());\n        System.out.println(sb.getValue());\n        System.out.println(sb.getVisibleAmount());\n        System.out.println(sb.getMinimum());\n        System.out.println(sb.getMaximum());\n        Scrollbar sb2=new Scrollbar(Scrollbar.VERTICAL);\n        sb2.setValues(0,1,0,50);\n        add(sb,BorderLayout.NORTH);\n        add(sb2,BorderLayout.EAST);\n        setSize(400,400);\n        setVisible(true);\n    }\n    public static void main(String[] args)\n    { ScrollDemo sc=new ScrollDemo(\"Scroll\");\n    }\n}}",
+      "output": "预期窗口（未实机操作）：顶部横向滚动条和右侧竖向滚动条；控制台依次打印 0、0、1、0、50。",
+      "modified": true,
+      "modNote": "移除末尾多余的右花括号，补充关闭监听器。"
+    },
+    {
+      "id": "ch06-p046a",
+      "partOf": "ch06-p047",
+      "section": "6.4 · P46",
+      "title": "单行文本和回显字符",
+      "path": "PPT示例/ch06_4_p046a_EchoDemo/EchoDemo.java",
+      "tags": [
+        "TextField",
+        "setEchoChar"
+      ],
+      "summary": "比较普通输入框和星号回显输入框。",
+      "points": [
+        "第一个参数是初始文本，20 是列数；setBackground 只改变外观。",
+        "getText() 返回文本本身。setEchoChar 只改变第二个输入框的显示方式。"
+      ],
+      "lineNotes": [
+        {
+          "to": 9,
+          "text": "第一个参数是初始文本，20 是列数；setBackground 只改变外观。",
+          "from": 8
+        },
+        {
+          "to": 12,
+          "text": "getText() 返回文本本身。setEchoChar 只改变第二个输入框的显示方式。",
+          "from": 10
+        }
+      ],
+      "pitfall": "回显字符只遮挡显示，不能用来加密内容。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p046b",
+        "ch06-p047"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P46",
+      "original": "TextField t=new TextField(\"enter the name . \",20);\nt.setBackground(Color.cyan);\nSystem.out.println(t.getText());\nTextField password=new TextField(20);\npassword.setEchoChar('*');",
+      "output": "预期窗口（未实机操作）：第一行青色背景，打印初始文本 enter the name .；第二行输入内容以星号显示。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p046b",
+      "partOf": "ch06-p047",
+      "section": "6.4 · P46",
+      "title": "文本区插入与选区",
+      "path": "PPT示例/ch06_4_p046b_SelectionDemo/SelectionDemo.java",
+      "tags": [
+        "TextArea",
+        "选区"
+      ],
+      "summary": "在已有文本中插入字符串，按新下标设置选区。",
+      "points": [
+        "TextArea(5,5) 传行数和列数；setText 覆盖原有内容。",
+        "insert(\"ized\",7) 在 Initial 后、空格前插入。选区 [4,6) 含下标 4、5，不含 6。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "TextArea(5,5) 传行数和列数；setText 覆盖原有内容。",
+          "from": 7
+        },
+        {
+          "to": 11,
+          "text": "insert(\"ized\",7) 在 Initial 后、空格前插入。选区 [4,6) 含下标 4、5，不含 6。",
+          "from": 9
+        }
+      ],
+      "pitfall": "插入会改变后续字符下标；结束位置不包含在选区里。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p046a",
+        "ch06-p047"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P46",
+      "original": "TextArea ta=new TextArea(5,5);\nta.setText(\"Initial text\");\nta.insert(\"ized\",7);\nta.setSelectionStart(4);\nta.setSelectionEnd(6);",
+      "output": "预期窗口（未实机操作）：文本为 Initialized text，选区 [4,6) 对应 ia，选区高亮受焦点和平台影响。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p047",
+      "lessonPages": "P46–47",
+      "section": "6.4 · P47",
+      "title": "TextDemo：三种输入区域",
+      "path": "PPT示例/ch06_4_p047_TextDemo/TextDemo.java",
+      "tags": [
+        "TextField",
+        "TextArea",
+        "BorderLayout"
+      ],
+      "summary": "在同一窗口里放置普通单行框、遮挡回显框和多行文本区。",
+      "points": [
+        "顶部单行框把背景设为青色，再读取当前文字。",
+        "中间框设置星号回显。底部文本区先写入，再插入，最后设置选择区间；先后顺序会影响索引。",
+        "三个控件分别直接加到北、中、南，均由外层 Frame 的边框布局控制。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "顶部单行框把背景设为青色，再读取当前文字。",
+          "from": 6
+        },
+        {
+          "to": 18,
+          "text": "中间框设置星号回显。底部文本区先写入，再插入，最后设置选择区间；先后顺序会影响索引。",
+          "from": 9
+        },
+        {
+          "to": 20,
+          "text": "三个控件分别直接加到北、中、南，均由外层 Frame 的边框布局控制。",
+          "from": 19
+        }
+      ],
+      "pitfall": "普通文本区没有 setEchoChar 方法。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p046b",
+        "ch06-p125"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P47",
+      "original": "import java.awt.*;\nclass TextDemo extends Frame\n{ TextDemo(String title)\n    {  super(title);\n        TextField t=new TextField(\"enter the name .\",20);\n        t.setBackground(Color.cyan);\n        System.out.println(t.getText());\n        TextField password=new TextField(20);\n        password.setEchoChar('*');\n        add(t,BorderLayout.NORTH);\n        add(password,BorderLayout.CENTER);\n        TextArea ta=new TextArea(5,5);\n        //TextArea ta=new TextArea(5,20);\n        ta.setText(\"Initial text\");\n        ta.insert(\"ized\",7);\n        ta.setSelectionStart(4);\n        ta.setSelectionEnd(6);\n        add(ta,BorderLayout.SOUTH);\n        setSize(300,300);\n        setVisible(true);\n        public static void main(String[] args)\n        { TextDemo txd=new TextDemo(\"text\");\n        }\n    }",
+      "output": "预期窗口（未实机操作）：控制台打印 enter the name .；中间输入以星号回显，底部显示 Initialized text。",
+      "modified": true,
+      "modNote": "在 main 前闭合构造器，整理缩进并补充关闭监听器。"
+    },
+    {
+      "id": "ch06-p052",
+      "section": "6.4 · P52",
+      "title": "TextDemo：菜单栏",
+      "path": "PPT示例/ch06_4_p052_TextDemo/TextDemo.java",
+      "tags": [
+        "MenuBar",
+        "Menu",
+        "MenuItem",
+        "MenuShortcut"
+      ],
+      "summary": "沿着菜单项、菜单、菜单栏、窗口的顺序搭建 File 菜单。",
+      "points": [
+        "前三个输入区沿用 P47 的布局。Menu 是下拉菜单，MenuItem 是其中可选的一项。",
+        "MenuShortcut 接收键码，O、S 分别对应打开和保存；addSeparator 在退出项前增加分隔线。",
+        "mi 每次指向新对象，之前加入的对象仍在菜单中。mb.add(file) 再 setMenuBar(mb) 将菜单挂到框架。",
+        "setSize 只设大小。即使显示出来，原例也没有给退出项注册动作。"
+      ],
+      "lineNotes": [
+        {
+          "to": 16,
+          "text": "前三个输入区沿用 P47 的布局。Menu 是下拉菜单，MenuItem 是其中可选的一项。",
+          "from": 6
+        },
+        {
+          "to": 21,
+          "text": "MenuShortcut 接收键码，O、S 分别对应打开和保存；addSeparator 在退出项前增加分隔线。",
+          "from": 17
+        },
+        {
+          "to": 26,
+          "text": "mi 每次指向新对象，之前加入的对象仍在菜单中。mb.add(file) 再 setMenuBar(mb) 将菜单挂到框架。",
+          "from": 22
+        },
+        {
+          "to": 33,
+          "text": "setSize 只设大小。即使显示出来，原例也没有给退出项注册动作。",
+          "from": 27
+        }
+      ],
+      "pitfall": "菜单项有快捷键也需要监听器才会执行操作。MenuBar 的计数方法是 getMenuCount()。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p054",
+        "ch06-p099"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P52",
+      "original": "import java.awt.*;\nimport java.awt.event.*;\nclass TextDemo extends Frame\n{ TextDemo(String title)\n    {  super(title);\n        TextField t=new TextField(\"enter the   name .\",20);\n        t.setBackground(Color.cyan);\n        TextField password=new TextField(20);\n        password.setEchoChar('*');\n        add(t,BorderLayout.NORTH);\n        add(password,BorderLayout.CENTER);\n        TextArea ta=new TextArea(5,5);\n        ta.setText(\"Initial text\");\n        add(ta,BorderLayout.SOUTH);\n        //the following code is about menu\n        Menu file=new Menu(\"File\");\n        MenuItem mi=new MenuItem(\"open..\",new MenuShortcut(KeyEvent.VK_O));\n        file.add(mi);\n        mi=new MenuItem(\"Save…\",new MenuShortcut(KeyEvent.VK_S));\n        file.add(mi);\n        file.addSeparator();\n        mi=new MenuItem(\"Exit\");\n        file.add(mi);\n        MenuBar mb=new MenuBar();\n        mb.add(file);\n        setMenuBar(mb);\n        setSize(300,300);\n    }\n    public static void main(String[] args)\n    { TextDemo txd=new TextDemo(“Menu\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：File 下有 open..、Save…、分隔线和 Exit，点选菜单项没有业务动作。",
+      "modified": true,
+      "modNote": "将弯引号改成英文引号，补上显示窗体和关闭监听器的代码。"
+    },
+    {
+      "id": "ch06-p054",
+      "section": "6.4 · P54",
+      "title": "TextDemo：临时显示弹出菜单",
+      "path": "PPT示例/ch06_4_p054_TextDemo/TextDemo.java",
+      "tags": [
+        "PopupMenu",
+        "show"
+      ],
+      "summary": "打开窗口时立即展示一次弹出菜单，和 P99 对照。",
+      "points": [
+        "先把文本框放进框架并显示，保证传给 show 的 t 已在屏幕上。",
+        "PopupMenu 逐项加入命令和分隔线，再通过 add(file) 归属到框架。",
+        "file.show(t,20,20) 的坐标相对 t。这里只调用一次，要随鼠标弹出，见 P121–123。"
+      ],
+      "lineNotes": [
+        {
+          "to": 16,
+          "text": "先把文本框放进框架并显示，保证传给 show 的 t 已在屏幕上。",
+          "from": 6
+        },
+        {
+          "to": 25,
+          "text": "PopupMenu 逐项加入命令和分隔线，再通过 add(file) 归属到框架。",
+          "from": 17
+        },
+        {
+          "to": 26,
+          "text": "file.show(t,20,20) 的坐标相对 t。这里只调用一次，要随鼠标弹出，见 P121–123。",
+          "from": 26
+        }
+      ],
+      "pitfall": "没有注册鼠标事件，关闭菜单后右键不会重新显示这个菜单。 原稿未处理关窗，请在工作台停止程序。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p052",
+        "ch06-p099"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P54",
+      "original": "import java.awt.*;\nimport java.awt.event.*;\nclass TextDemo extends Frame\n{ TextDemo(String title)\n    {  super(title);\n        TextField t=new TextField(\"enter the name .\",20);\n        t.setBackground(Color.cyan);\n        TextField password=new TextField(20);\n        password.setEchoChar('*');\n        add(t,BorderLayout.NORTH);\n        add(password,BorderLayout.CENTER);\n        TextArea ta=new TextArea(5,5);\n        ta.setText(\"Initial text\");\n        add(ta,BorderLayout.SOUTH);\n        setSize(400,400);\n        setVisible(true);\n        PopupMenu file=new PopupMenu();\n        MenuItem mi=new MenuItem(\"open..\");\n        file.add(mi);\n        mi=new MenuItem(\"Save…\");\n        file.add(mi);\n        file.addSeparator();\n        mi=new MenuItem(\"Exit\");\n        file.add(mi);\n        add(file);\n        file.show(t,20,20); //演示临时添加\n    }\n    public static void main(String[] args)\n    { TextDemo txd=new TextDemo(\"Menu\");}}",
+      "output": "预期窗口（未实机操作）：相对顶部文本框坐标 (20,20) 弹出 open..、Save…、Exit 菜单。"
+    },
+    {
+      "id": "ch06-p056",
+      "partOf": "ch06-p059",
+      "section": "6.4 · P56",
+      "title": "Container：容器也是组件",
+      "path": "PPT示例/ch06_4_p056_NestedPanel/NestedPanel.java",
+      "tags": [
+        "Container",
+        "Component",
+        "组合模式"
+      ],
+      "summary": "将一个空面板嵌进另一个面板，读回父子关系。",
+      "points": [
+        "Panel 是 Container 的子类，父容器决定怎样排列直接子组件。",
+        "add 的返回类型是 Component，实际对象仍然是可容纳组件的 Panel。",
+        "从父容器数直接子组件，再从子组件反查父容器。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "Panel 是 Container 的子类，父容器决定怎样排列直接子组件。",
+          "from": 6
+        },
+        {
+          "to": 9,
+          "text": "add 的返回类型是 Component，实际对象仍然是可容纳组件的 Panel。",
+          "from": 8
+        },
+        {
+          "to": 11,
+          "text": "从父容器数直接子组件，再从子组件反查父容器。",
+          "from": 10
+        }
+      ],
+      "pitfall": "把同一个组件加入另一个容器会改变它的归属，不能借此复制组件。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p031"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "6、图形用户接口GUI.pdf · P56",
+      "original": "public class Container extends Component\n{\n    public void setLayout(LayoutManager mgr)        //设置布局管理器\n    public Component add(Component comp)\n    //在容器中添加一个组件comp\n    ……..\n}",
+      "output": "true\n1\ntrue",
+      "modified": true,
+      "modNote": "按课件声明节选补成独立示例，使用 JDK 中的实际类。"
+    },
+    {
+      "id": "ch06-p058",
+      "partOf": "ch06-p059",
+      "section": "6.4 · P58",
+      "title": "Panel：组织子组件",
+      "path": "PPT示例/ch06_4_p058_PanelButton/PanelButton.java",
+      "tags": [
+        "Panel",
+        "FlowLayout"
+      ],
+      "summary": "在默认流布局的面板上放一个按钮。",
+      "points": [
+        "new Panel() 默认使用流布局。",
+        "add 把 Cancel 按钮加入面板。还要把面板放进可显示的窗口才看得到。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "new Panel() 默认使用流布局。",
+          "from": 7
+        },
+        {
+          "to": 8,
+          "text": "add 把 Cancel 按钮加入面板。还要把面板放进可显示的窗口才看得到。",
+          "from": 8
+        }
+      ],
+      "pitfall": "Panel 没有自己的标题栏，单独创建不会弹窗。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p059",
+        "ch06-p075"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P58",
+      "original": "Panel p=new Panel();\np.add(new Button(\"Cancel\"));",
+      "output": "预期窗口（未实机操作）：Cancel 按钮位于面板上方居中位置。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p059",
+      "lessonPages": "P56, P58–59",
+      "section": "6.4 · P59",
+      "title": "PanelDemo：三块面板",
+      "path": "PPT示例/ch06_4_p059_PanelDemo/PanelDemo.java",
+      "tags": [
+        "Panel",
+        "CardLayout",
+        "FlowLayout",
+        "GridLayout"
+      ],
+      "summary": "比较同一窗口内三个面板的不同排布方式。",
+      "points": [
+        "三个变量名末尾的数字是名字的一部分，分别持有三个独立面板。",
+        "setLayout 改的是各自面板内部的排法。北面卡片只露出一张，中央流式可换行，南面默认网格一行排开。",
+        "每个无花括号的 for 只控制紧随的一条 add，按钮编号从 0 到 4。",
+        "this.add 中的 this 是外层 Frame，三个面板整体进入北、中、南区。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "三个变量名末尾的数字是名字的一部分，分别持有三个独立面板。",
+          "from": 6
+        },
+        {
+          "to": 11,
+          "text": "setLayout 改的是各自面板内部的排法。北面卡片只露出一张，中央流式可换行，南面默认网格一行排开。",
+          "from": 9
+        },
+        {
+          "to": 17,
+          "text": "每个无花括号的 for 只控制紧随的一条 add，按钮编号从 0 到 4。",
+          "from": 12
+        },
+        {
+          "to": 20,
+          "text": "this.add 中的 this 是外层 Frame，三个面板整体进入北、中、南区。",
+          "from": 18
+        }
+      ],
+      "pitfall": "第一块面板加了五个按钮，但没有代码切换卡片。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p058",
+        "ch06-p075"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P59",
+      "original": "public class PanelDemo extends Frame {\n    public PanelDemo(String title) {\n        super(title);\n        Panel Panel11111=new Panel();\n        Panel Panel22222=new Panel();\n        Panel Panel33333=new Panel();\n        Panel11111.setLayout(new CardLayout());\n        Panel22222.setLayout(new FlowLayout());\n        Panel33333.setLayout(new GridLayout());\n        for (int i = 0; i < 5; i++)\n        Panel11111.add(new Button(\"Button1-\" + i));\n        for (int i = 0; i < 5; i++)\n        Panel22222.add(new Button(\"Button2-\" + i));\n        for (int i = 0; i < 5; i++)\n        Panel33333.add(new Button(\"Button3-\" + i));\n        this.add(Panel11111,BorderLayout.NORTH);\n        this.add(Panel22222,BorderLayout.CENTER);\n        this.add(Panel33333,BorderLayout.SOUTH);\n        setSize(250, 250);\n        setVisible(true);\n    }\n    public static void main(String[] args) {\n        PanelDemo pd = new PanelDemo(\"PanelDemo\");}}",
+      "output": "预期窗口（未实机操作）：北侧显示 Button1-0；中间五个按钮按宽度换行；南侧五个按钮等宽排列。",
+      "modified": true,
+      "modNote": "补充缺少的 java.awt 导入及关闭监听器。"
+    },
+    {
+      "id": "ch06-p061",
+      "section": "6.4 · P61",
+      "title": "FrameDemo1：首选大小与禁止缩放",
+      "path": "PPT示例/ch06_4_p061_FrameDemo1/FrameDemo1.java",
+      "tags": [
+        "Frame",
+        "局部变量",
+        "pack"
+      ],
+      "summary": "修正构造器中的局部变量声明与引用，让两个按钮各占一侧。",
+      "points": [
+        "构造器内两个同名局部变量的作用域重叠，不能再次声明。",
+        "WEST 和 EAST 分别占左、右两侧。pack() 按布局与组件首选大小计算外框。",
+        "setResizable(false) 禁止用户改变大小，显示仍需单独调用 setVisible(true)。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "构造器内两个同名局部变量的作用域重叠，不能再次声明。",
+          "from": 6
+        },
+        {
+          "to": 10,
+          "text": "WEST 和 EAST 分别占左、右两侧。pack() 按布局与组件首选大小计算外框。",
+          "from": 7
+        },
+        {
+          "to": 14,
+          "text": "setResizable(false) 禁止用户改变大小，显示仍需单独调用 setVisible(true)。",
+          "from": 12
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "text": "这里应改用新变量名 b2，右边的 add 也要使用 b2。"
+        }
+      ],
+      "pitfall": "只改声明不改对应的 add，会让同一个按钮反复加入窗口。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p062",
+        "ch06-p063"
+      ],
+      "kind": "error",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P61",
+      "original": "import java.awt.*;\nclass FrameDemo1 extends Frame\n{\n    FrameDemo1(String title)\n    {  super(title);\n        Button b=new Button(\"Hello\");\n        add(b,BorderLayout.WEST);\n        Button b=new Button(\"GoodBye\");\n        add(b,BorderLayout.EAST);\n        pack();\n        //调整按钮,使他们达到首选的大小\n        setResizable(false);\n        //让框架窗口不可调整大小\n        setVisible(true);\n    }\n    public static void main(String[] args)\n    { new FrameDemo1(\"Frame Demo\");\n    }\n}",
+      "output": "编译失败：FrameDemo1(String) 内已定义变量 b。",
+      "solution": "import java.awt.event.*;\nimport java.awt.*;\nclass FrameDemo1 extends Frame\n{\n    FrameDemo1(String title)\n    {  super(title);\n        Button b=new Button(\"Hello\");\n        add(b,BorderLayout.WEST);\n        Button b2=new Button(\"GoodBye\");\n        add(b2,BorderLayout.EAST);\n        pack();\n        //调整按钮,使他们达到首选的大小\n        setResizable(false);\n        //让框架窗口不可调整大小\n        addWindowListener(new WindowAdapter() {\n            public void windowClosing(WindowEvent e) {\n                e.getWindow().dispose();\n            }\n        });\n        setVisible(true);\n    }\n    public static void main(String[] args)\n    { new FrameDemo1(\"Frame Demo\");\n    }\n}\n",
+      "solutionOutput": "预期窗口（未实机操作）：Hello 靠左、GoodBye 靠右，窗口按首选尺寸显示且不能缩放。",
+      "hints": [
+        "检查两次 Button 声明是否位于同一作用域。",
+        "给第二个按钮另起变量名，右侧 add 使用同一个新名称。"
+      ]
+    },
+    {
+      "id": "ch06-p062",
+      "partOf": "ch06-p063",
+      "section": "6.4 · P62",
+      "title": "Dialog：三按钮定位",
+      "path": "PPT示例/ch06_4_p062_ThreeChoices/ThreeChoices.java",
+      "tags": [
+        "Dialog",
+        "BorderLayout",
+        "模态"
+      ],
+      "summary": "在以当前窗体为所有者的模态对话框中定位三个按钮。",
+      "points": [
+        "第一个参数 this 是所有者；最后的 true 设置模态性。",
+        "West 与 East 分居两边，无约束的 No 默认进入中央。"
+      ],
+      "lineNotes": [
+        {
+          "to": 14,
+          "text": "第一个参数 this 是所有者；最后的 true 设置模态性。",
+          "from": 14
+        },
+        {
+          "to": 17,
+          "text": "West 与 East 分居两边，无约束的 No 默认进入中央。",
+          "from": 15
+        }
+      ],
+      "pitfall": "按钮只演示位置，没有注册动作处理。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p061",
+        "ch06-p063"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P62",
+      "original": "Dialog d=new Dialog(this, \"are you sure? \",true);//假设是Frame容器中创建\nd.add(new Button(\"yes\"),\"West\");\nd.add(new Button(\"No\"));     //默认是center\nd.add(new Button(\"Don’t know\"),\"East\");",
+      "output": "预期窗口（未实机操作）：对话框从左到右为 yes、No、Don’t know，使用标题栏关闭后才能操作所属窗口。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。给对话框补上 pack 和显示。"
+    },
+    {
+      "id": "ch06-p063",
+      "lessonPages": "P62–63",
+      "section": "6.4 · P63",
+      "title": "DialogDemo：模态对话框",
+      "path": "PPT示例/ch06_4_p063_DialogDemo/DialogDemo.java",
+      "tags": [
+        "Dialog",
+        "模态",
+        "Panel"
+      ],
+      "summary": "观察模态对话框阻塞所属窗口的效果。",
+      "points": [
+        "先显示父框架 f，再创建以它为所有者的 d。",
+        "将两个按钮先加入同一个 Panel，避免分别占用对话框的同一布局位置。",
+        "d.setVisible(true) 显示模态对话框，在它隐藏或释放前调用不会返回。按钮只建了外观，没有关闭逻辑。"
+      ],
+      "lineNotes": [
+        {
+          "to": 13,
+          "text": "先显示父框架 f，再创建以它为所有者的 d。",
+          "from": 6
+        },
+        {
+          "to": 19,
+          "text": "将两个按钮先加入同一个 Panel，避免分别占用对话框的同一布局位置。",
+          "from": 16
+        },
+        {
+          "to": 27,
+          "text": "d.setVisible(true) 显示模态对话框，在它隐藏或释放前调用不会返回。按钮只建了外观，没有关闭逻辑。",
+          "from": 27
+        }
+      ],
+      "pitfall": "模态由构造器的 true 指定，与能否调整大小无关。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p062",
+        "ch06-p065"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P63",
+      "original": "import java.awt.*;\nclass DialogDemo{\n    public static void main(String[] args)\n    {\n        Frame f=new Frame(\"Dialog Demo\");\n        f.setSize(200,100);\n        f.setVisible(true);\n        Dialog d=new Dialog(f,\"Is the sky blue?\",true);\n        // --创建一个模态对话框\n        Panel p=new Panel();               //--创建一个Panel容器用来存放Button组件\n        p.add(new Button(\"yes\"));\n        p.add(new Button(\"No\"));\n        d.add(p);\n        d.setSize(200,100);\n        d.setResizable(false);       //---设置d不可调整大小\n        d.setVisible(true);                         //    ----使Dialog可见\n    }\n}",
+      "output": "预期窗口（未实机操作）：父窗口出现后显示 Is the sky blue? 和一组 yes、No 按钮。使用标题栏关闭对话框后父窗恢复。",
+      "modified": true,
+      "modNote": "给父窗口和对话框分别补上关闭监听器。"
+    },
+    {
+      "id": "ch06-p065",
+      "section": "6.4 · P65",
+      "title": "DialogDemo：打开文件对话框",
+      "path": "PPT示例/ch06_4_p065_DialogDemo/DialogDemo.java",
+      "tags": [
+        "FileDialog",
+        "LOAD"
+      ],
+      "summary": "比较普通组件和系统文件选择窗口的显示方式。",
+      "points": [
+        "new FileDialog(f,...,FileDialog.LOAD) 选择打开模式；保存模式为 SAVE。",
+        "setDirectory 设初始目录；读取目录用无参 getDirectory()，文件名用 getFile()。P64 原型中的形参是笔误。",
+        "FileDialog 已是独立窗口，只需显示。最后的 f.add(d) 被注释，不能把窗口当普通子组件。"
+      ],
+      "lineNotes": [
+        {
+          "to": 8,
+          "text": "new FileDialog(f,...,FileDialog.LOAD) 选择打开模式；保存模式为 SAVE。",
+          "from": 8
+        },
+        {
+          "to": 10,
+          "text": "setDirectory 设初始目录；读取目录用无参 getDirectory()，文件名用 getFile()。P64 原型中的形参是笔误。",
+          "from": 9
+        },
+        {
+          "to": 14,
+          "text": "FileDialog 已是独立窗口，只需显示。最后的 f.add(d) 被注释，不能把窗口当普通子组件。",
+          "from": 13
+        }
+      ],
+      "pitfall": "对话框关闭后 getFile() 可能为 null。 原稿未处理关窗，请在工作台停止程序。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p063",
+        "ch06-p144"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P65",
+      "original": "import java.awt.*;\nclass DialogDemo{\n    public static void main(String[] args)\n    {\n        Frame f=new Frame(\"Dialog Demo\");\n        f.setSize(200,100);\n        f.setVisible(true);\n        FileDialog d=new FileDialog(f,\"this is a FileDialog\",FileDialog.LOAD);\n        //d.setDirectory(\"e:/qmx\");\n        //System.out.println(d.getDirectory());\n        d.setSize(200,100);\n        d.setResizable(false);\n        d.setVisible(true);\n        //f.add(d); //本身就是Window不可添加到容器\n    }\n}",
+      "output": "预期窗口（未实机操作）：显示系统打开文件对话框，选择或取消后回到父窗口；不会读取所选文件。"
+    },
+    {
+      "id": "ch06-p075",
+      "partOf": "ch06-p076",
+      "section": "6.4 · P75",
+      "title": "边框布局的南区",
+      "path": "PPT示例/ch06_4_p075_SouthButton/SouthButton.java",
+      "tags": [
+        "BorderLayout",
+        "SOUTH"
+      ],
+      "summary": "利用 Frame 默认布局把按钮放到南区。",
+      "points": [
+        "new Button 只创建对象。",
+        "第二个实参指定南区，位置由容器的布局管理器解释。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "new Button 只创建对象。",
+          "from": 7
+        },
+        {
+          "to": 7,
+          "text": "第二个实参指定南区，位置由容器的布局管理器解释。",
+          "from": 7
+        }
+      ],
+      "pitfall": "如果把管理器换成 FlowLayout，既有的方位约束就不再决定摆放位置。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p059",
+        "ch06-p076"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P75",
+      "original": "add(new Button(“ok”),BorderLayout.SOUTH);",
+      "output": "预期窗口（未实机操作）：ok 按钮横跨底边，中间区域留空。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。替换课件弯引号。"
+    },
+    {
+      "id": "ch06-p076",
+      "lessonPages": "P75–76",
+      "section": "6.4 · P76",
+      "title": "BLDemo：五区与间隙",
+      "path": "PPT示例/ch06_4_p076_BLDemo/BLDemo.java",
+      "tags": [
+        "BorderLayout",
+        "运行参数"
+      ],
+      "summary": "比较默认布局与传入 GAPS 时的五区间距。",
+      "points": [
+        "option 初值是 NOGAPS。equalsIgnoreCase 忽略大小写；出现多次有效选项时以最后一次为准。",
+        "new BorderLayout(10,10) 设的是区与区之间的距离，不是按钮宽高。",
+        "\"West\" 与 BorderLayout.WEST 表示同一位置。北南占上下，左右分两侧，中区使用剩余空间。"
+      ],
+      "lineNotes": [
+        {
+          "to": 10,
+          "text": "new BorderLayout(10,10) 设的是区与区之间的距离，不是按钮宽高。",
+          "from": 8
+        },
+        {
+          "to": 15,
+          "text": "\"West\" 与 BorderLayout.WEST 表示同一位置。北南占上下，左右分两侧，中区使用剩余空间。",
+          "from": 11
+        },
+        {
+          "to": 26,
+          "text": "option 初值是 NOGAPS。equalsIgnoreCase 忽略大小写；出现多次有效选项时以最后一次为准。",
+          "from": 20
+        }
+      ],
+      "pitfall": "同一区域放多个控件时，宜先用 Panel 组织它们。 原稿未处理关窗，请在工作台停止程序。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p075",
+        "ch06-p078"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P76",
+      "original": "import java.awt.*;\nclass BLDemo extends Frame{\n    final static int NOGAPS=0;\n    final static int GAPS=1;\n    BLDemo(String title,int gapsOption)\n    { super(title);\n        if(gapsOption==GAPS)\n        setLayout(new BorderLayout(10,10));\n        else\n        setLayout(new BorderLayout());\n        add(new Button(\"North\"),\"North\");\n        add(new Button(\"South\"),\"South\");\n        add(new Button(\"Center\"),\"Center\");\n        add(new Button(\"West\"),BorderLayout.WEST);\n        add(new Button(\"East\"),\"East\");\n        setSize(250,250);\n        setVisible(true);\n    }\n    public static void main(String[] args)\n    { int option=NOGAPS;\n        for(int i=0;i<args.length;i++)\n        if(args[i].equalsIgnoreCase(\"GAPS\"))\n        option=GAPS;\n        else if(args[i].equalsIgnoreCase(\"NOGAPS\"))\n        option=NOGAPS;\n        new BLDemo(\"BorderLayout Demo\",option);\n    }\n}",
+      "output": "预期窗口（未实机操作）：无参数时五个区域相接；传入 GAPS 后区间出现 10 像素空隙。"
+    },
+    {
+      "id": "ch06-p078",
+      "section": "6.4 · P78",
+      "title": "FLDemo：对齐与换行",
+      "path": "PPT示例/ch06_4_p078_FLDemo/FLDemo.java",
+      "tags": [
+        "FlowLayout",
+        "运行参数"
+      ],
+      "summary": "改变窗口宽度观察换行。打开「参数」，第一行填 RIGHT、第二行填 GAPS，应用后重新运行。",
+      "points": [
+        "option1 记间隙，option2 记对齐，两个参数可以分别改变。",
+        "单参数构造器用默认 5 像素间距；三参数版本把两个间距显式设为 0。",
+        "这里左对齐来自 option2=FlowLayout.LEFT。P77 所称无参构造器默认左对齐有误， new FlowLayout().getAlignment() 为 1，即 CENTER。",
+        "for 逐次添加十个按钮，当前行宽度不足时换到下一行。"
+      ],
+      "lineNotes": [
+        {
+          "to": 10,
+          "text": "单参数构造器用默认 5 像素间距；三参数版本把两个间距显式设为 0。",
+          "from": 8
+        },
+        {
+          "to": 12,
+          "text": "for 逐次添加十个按钮，当前行宽度不足时换到下一行。",
+          "from": 11
+        },
+        {
+          "to": 34,
+          "text": "option1 记间隙，option2 记对齐，两个参数可以分别改变。",
+          "from": 17
+        },
+        {
+          "to": 18,
+          "text": "这里左对齐来自 option2=FlowLayout.LEFT。P77 所称无参构造器默认左对齐有误， new FlowLayout().getAlignment() 为 1，即 CENTER。",
+          "from": 18
+        }
+      ],
+      "pitfall": "本例手动指定左对齐；无参 FlowLayout 默认居中。 原稿未处理关窗，请在工作台停止程序。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p076",
+        "ch06-p080"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P78",
+      "original": "import java.awt.*;\nclass FLDemo extends Frame\n{  final static int NOGAPS=0;\n    final static int GAPS=1;\n    FLDemo(String title,int gapsOption,int alignOption)\n    { super(title);\n        if(gapsOption==GAPS)\n        setLayout(new FlowLayout(alignOption));\n        else\n        setLayout(new FlowLayout(alignOption,0,0));\n        for(int i=0;i<10;i++)\n        add(new Button(\"Button\"+i));\n        setSize(250,250);\n        setVisible(true);\n    }\n    public static void main(String[] args)\n    {  int option1=NOGAPS;\n        int option2=FlowLayout.LEFT;\n        for(int i=0;i<args.length;i++)\n        if(args[i].equalsIgnoreCase(\"LEFT\"))\n        option2=FlowLayout.LEFT;\n        else\n        if(args[i].equalsIgnoreCase(\"RIGHT\"))\n        option2=FlowLayout.RIGHT;\n        else\n        if(args[i].equalsIgnoreCase(\"CENTER\"))\n        option2=FlowLayout.CENTER;\n        else\n        if(args[i].equalsIgnoreCase(\"GAPS\"))\n        option1=GAPS;\n        else\n        if(args[i].equalsIgnoreCase(\"NOGAPS\"))\n        option1=NOGAPS;\n        new FLDemo(\"FlowLayout Demo\",option1,option2);\n    }\n}",
+      "output": "预期窗口（未实机操作）：默认十个按钮从左开始、无间距，窗口变窄时换行。RIGHT GAPS 使各行右对齐并保留间距。"
+    },
+    {
+      "id": "ch06-p080",
+      "section": "6.4 · P80",
+      "title": "GLDemo：九宫格",
+      "path": "PPT示例/ch06_4_p080_GLDemo/GLDemo.java",
+      "tags": [
+        "GridLayout",
+        "运行参数"
+      ],
+      "summary": "将九个按钮等分到三行三列，对比 GAPS 和 NOGAPS。",
+      "points": [
+        "程序先解析是否保留间隙，再创建窗口。",
+        "new GridLayout(3,3,10,10) 的后两位是横向、纵向间隙。",
+        "循环条件 i<9 恰好生成九个组件。格子等大，改变窗口大小时它们随可用空间一起变化。"
+      ],
+      "lineNotes": [
+        {
+          "to": 9,
+          "text": "new GridLayout(3,3,10,10) 的后两位是横向、纵向间隙。",
+          "from": 9
+        },
+        {
+          "to": 12,
+          "text": "循环条件 i<9 恰好生成九个组件。格子等大，改变窗口大小时它们随可用空间一起变化。",
+          "from": 11
+        },
+        {
+          "to": 28,
+          "text": "程序先解析是否保留间隙，再创建窗口。",
+          "from": 21
+        }
+      ],
+      "pitfall": "当指定行数不为 0 时，实际列数由组件总数和行数共同决定。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p078"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P80",
+      "original": "import java.awt.*;\nclass GLDemo extends Frame\n{  final static int NOGAPS=0;\n    final static int GAPS=1;\n    GLDemo(String title,int gapsOption)\n    {  super(title);\n        if(gapsOption==GAPS)\n        setLayout(new GridLayout(3,3,10,10));\n        else setLayout(new GridLayout(3,3));\n        for(int i=0;i<9;i++)\n        add(new Button(\"Button\"+i));\n        setSize(250,250);\n        setVisible(true);}\n    public static void main(String[] args)\n    {  int option=NOGAPS;\n        for(int i=0;i<args.length;i++)\n        if(args[i].equalsIgnoreCase(\"GAPS\"))\n        option=GAPS;\n        else\n        if(args[i].equalsIgnoreCase(\"NOGAPS\"))\n        option=NOGAPS;\n        new GLDemo(\"GridLayout Demo\",option);}",
+      "output": "预期窗口（未实机操作）：按行依次显示 Button0 至 Button8；传入 GAPS 后行列间距均为 10 像素。",
+      "modified": true,
+      "modNote": "补齐类末尾右花括号和关闭监听器。"
+    },
+    {
+      "id": "ch06-p082",
+      "section": "6.4 · P82",
+      "title": "CardLayout：给卡片命名并切换",
+      "path": "PPT示例/ch06_4_p082_CardDemo/CardDemo.java",
+      "tags": [
+        "CardLayout",
+        "show",
+        "类型转换"
+      ],
+      "summary": "按名字先选第二张卡片再选回第一张，检查最终显示。",
+      "points": [
+        "f.setLayout 将布局装到 f 上，因此也要对 f 调用 getLayout()。",
+        "\"card1\" 是卡片名，和界面文字 \"OK\" 用途不同。先把布局引用转型，再调用布局自己的 show。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "f.setLayout 将布局装到 f 上，因此也要对 f 调用 getLayout()。",
+          "from": 7
+        },
+        {
+          "to": 12,
+          "text": "\"card1\" 是卡片名，和界面文字 \"OK\" 用途不同。先把布局引用转型，再调用布局自己的 show。",
+          "from": 8
+        }
+      ],
+      "pitfall": "先对 f.getLayout() 的结果转型，不能转型 show 的返回值。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p083"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P82",
+      "original": "Frame f=new Frame();\nf.SetLayout(new CardLayout());\nf.add(new Button(\"OK\"), \"card1\");\n(CardLayout)getLayout().show(f, \"card1\");",
+      "output": "预期窗口（未实机操作）：只显示 OK。删掉最后一次 show 调用再运行，则只显示 Cancel。",
+      "modified": true,
+      "modNote": "更正 SetLayout 大小写和 getLayout 的接收者及转型；增加第二张卡、入口和窗体显示与关闭代码。"
+    },
+    {
+      "id": "ch06-p083",
+      "section": "6.4 · P83",
+      "title": "Calc：混合布局",
+      "path": "PPT示例/ch06_4_p083_Calc/Calc.java",
+      "tags": [
+        "Applet",
+        "BorderLayout",
+        "GridLayout"
+      ],
+      "summary": "把课件 Applet 放进 Frame，在 JDK 8 里观察计算器键盘的组合布局。",
+      "points": [
+        "外层 BorderLayout 用北区放右对齐标签；Label.RIGHT 管文字对齐，NORTH 管组件位置。",
+        "内层 Panel 单独使用 GridLayout，按 btnNames 数组顺序装入按钮。",
+        "add(p,\"Center\") 将整个键盘放在中央。代码没有给按键注册监听器，因此只搭出外观。"
+      ],
+      "lineNotes": [
+        {
+          "to": 9,
+          "text": "外层 BorderLayout 用北区放右对齐标签；Label.RIGHT 管文字对齐，NORTH 管组件位置。",
+          "from": 7
+        },
+        {
+          "to": 14,
+          "text": "内层 Panel 单独使用 GridLayout，按 btnNames 数组顺序装入按钮。",
+          "from": 10
+        },
+        {
+          "to": 15,
+          "text": "add(p,\"Center\") 将整个键盘放在中央。代码没有给按键注册监听器，因此只搭出外观。",
+          "from": 15
+        }
+      ],
+      "pitfall": "本例依赖 JDK 8 的 Applet 类；命令行启动不会自动执行 init()。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p082",
+        "ch06-p111"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P83",
+      "original": "import  java.awt.*;\nimport java.applet.Applet;\npublic class Calc extends Applet\n{  public void init()\n    { setLayout(new BorderLayout());\n        //BorderLayout\n        add(new Label(\"0\",Label.RIGHT),BorderLayout.NORTH);\n        Panel p=new Panel();\n        p.setLayout(new GridLayout(4,4)); //GridLayout\n        String[ ] btnNames={\"7\",\"8\",\"9\",\"/\",\"4\",\"5\",\"6\",\"X\",\"1\",\"2\",\"3\",\"-\",\"0\",\".\",\"C\",\"+\"};\n        for (int i=0;i<btnNames.length;i++)\n        p.add(new Button(btnNames[i]));\n        add(p,\"Center\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：顶部显示右对齐的 0，下面是四行四列的按键，单击不计算。",
+      "modified": true,
+      "modNote": "保留 Applet 和 init，增加 Frame 宿主、main 入口及关窗监听器。"
+    },
+    {
+      "id": "ch06-p095",
+      "partOf": "ch06-p111",
+      "section": "6.4 · P95",
+      "title": "识别 Alt 修饰键",
+      "path": "PPT示例/ch06_4_p095_AltDemo/AltDemo.java",
+      "tags": [
+        "ActionEvent",
+        "位运算"
+      ],
+      "summary": "构造同时带有 Alt、Shift 标志的事件，只检测 Alt 位。",
+      "points": [
+        "getModifiers() 同时携带多个修饰键标志。",
+        "按位与留下 Alt 对应位；和零比较才是布尔表达式。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "getModifiers() 同时携带多个修饰键标志。",
+          "from": 5
+        },
+        {
+          "to": 7,
+          "text": "按位与留下 Alt 对应位；和零比较才是布尔表达式。",
+          "from": 7
+        }
+      ],
+      "pitfall": "按位与的结果是 int，不能直接作为 Java 的 if 条件。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p098",
+        "ch06-p117"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "6、图形用户接口GUI.pdf · P95",
+      "original": "if(e.getModifiers()&ActionEvent.ALT_MASK)",
+      "output": "Alt",
+      "modified": true,
+      "modNote": "补充动作事件与输出，将原条件的按位与结果同 0 比较。"
+    },
+    {
+      "id": "ch06-p098",
+      "partOf": "ch06-p117",
+      "section": "6.4 · P98",
+      "title": "键码与输入字符",
+      "path": "PPT示例/ch06_4_p098_KeyTest/KeyTest.java",
+      "tags": [
+        "KeyEvent",
+        "KeyAdapter"
+      ],
+      "summary": "在获得焦点的输入框里，分别测试回车键和大写 A 字符。",
+      "points": [
+        "按键动作比较虚拟键码 VK_ENTER。",
+        "字符输入比较单个 char。方法名没有复数 s，字符常量用英文单引号。"
+      ],
+      "lineNotes": [
+        {
+          "to": 13,
+          "text": "按键动作比较虚拟键码 VK_ENTER。",
+          "from": 11
+        },
+        {
+          "to": 18,
+          "text": "字符输入比较单个 char。方法名没有复数 s，字符常量用英文单引号。",
+          "from": 16
+        }
+      ],
+      "pitfall": "原页 getKeyChars() 应为 getKeyChar()；两个条件用于不同事件，不是嵌套判断。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p095",
+        "ch06-p117"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P98",
+      "original": "if(e.getKeyCode()==KeyEvent.VK_ENTER)\nif(e.getKeyChars()==‘A’)",
+      "output": "预期窗口（未实机操作）：输入大写 A 打印 A，按回车打印 Enter。",
+      "modified": true,
+      "modNote": "分开按键及字符回调，修正方法名和单引号，补齐事件注册和窗体。"
+    },
+    {
+      "id": "ch06-p099",
+      "partOf": "ch06-p121",
+      "section": "6.4 · P99",
+      "title": "弹出触发判断",
+      "path": "PPT示例/ch06_4_p099_PopupTest/PopupTest.java",
+      "tags": [
+        "MouseAdapter",
+        "PopupMenu"
+      ],
+      "summary": "监听按下和释放事件，在鼠标触发点打开菜单。",
+      "points": [
+        "isPopupTrigger() 根据事件判断是否为平台的弹出手势。",
+        "将组件及相对坐标一起传给 show；不能把相对坐标直接当屏幕坐标。"
+      ],
+      "lineNotes": [
+        {
+          "to": 19,
+          "text": "isPopupTrigger() 根据事件判断是否为平台的弹出手势。",
+          "from": 12
+        },
+        {
+          "to": 20,
+          "text": "将组件及相对坐标一起传给 show；不能把相对坐标直接当屏幕坐标。",
+          "from": 20
+        }
+      ],
+      "pitfall": "不同平台可能在按下或抬起时触发弹出菜单。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p054",
+        "ch06-p121"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P99",
+      "original": "if(e.isPopupTrigger())\n//获取弹出式菜单触发器的设置(激活一个弹出式菜单时，为真\n{  popup.show(e.getComponent(),e.getX(),e.getY());\n}",
+      "output": "预期窗口（未实机操作）：在窗口空白处使用系统弹出手势（通常是右键），出现包含 Open 的菜单。",
+      "modified": true,
+      "modNote": "将判断放进按下和释放共用的方法，补齐菜单与窗口。"
+    },
+    {
+      "id": "ch06-p107",
+      "partOf": "ch06-p109",
+      "section": "6.4 · P107",
+      "title": "单独定义监听器类",
+      "path": "PPT示例/ch06_4_p107_Action_Listener/Action_Listener.java",
+      "tags": [
+        "ActionListener",
+        "独立类"
+      ],
+      "summary": "用一个独立的监听器对象响应按钮事件。",
+      "points": [
+        "Action_Listener 是自定义类，ActionListener 是接口，下划线是类名的一部分。",
+        "先创建监听器和按钮，再调用 b.addActionListener(al)；只创建对象不会建立监听关系。",
+        "回调参数 e 由事件分派过程传入，处理语句写在 actionPerformed 里。"
+      ],
+      "lineNotes": [
+        {
+          "to": 4,
+          "text": "Action_Listener 是自定义类，ActionListener 是接口，下划线是类名的一部分。",
+          "from": 4
+        },
+        {
+          "to": 8,
+          "text": "回调参数 e 由事件分派过程传入，处理语句写在 actionPerformed 里。",
+          "from": 7
+        },
+        {
+          "to": 14,
+          "text": "先创建监听器和按钮，再调用 b.addActionListener(al)；只创建对象不会建立监听关系。",
+          "from": 12
+        }
+      ],
+      "pitfall": "注册时传监听器对象，不能改成对 actionPerformed 的调用。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p111",
+        "ch06-p108",
+        "ch06-p109"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P107",
+      "original": "Action_Listener al = new Action_Listener();\nButton b = new Button();\nb.addActionListener(al);\npublic class Action_Listener implements ActionListener {\n    //加下划线\n    @Override\n    public void actionPerformed(ActionEvent e) {\n        System.out.println(“ActionEvent的响应操作\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：每点一次按钮，控制台打印 ActionEvent的响应操作。",
+      "modified": true,
+      "modNote": "把课件开头三行移入 main，补齐窗口、导入及按钮文字，修正弯引号。"
+    },
+    {
+      "id": "ch06-p108",
+      "partOf": "ch06-p109",
+      "section": "6.4 · P108",
+      "title": "窗体兼任监听器",
+      "path": "PPT示例/ch06_4_p108_ActionListenerFrame/ActionListenerFrame.java",
+      "tags": [
+        "ActionListener",
+        "this"
+      ],
+      "summary": "让窗口实现接口，显式调用初始化方法并注册自身。",
+      "points": [
+        "窗体继承 Frame 并实现接口，因而可把自身作为监听器传入。",
+        "b.addActionListener(this) 的 this 指当前窗体；按钮是事件源。",
+        "原片段没有添加按钮或显示窗体，不能推断会弹出可点击的窗口。"
+      ],
+      "lineNotes": [
+        {
+          "to": 4,
+          "text": "窗体继承 Frame 并实现接口，因而可把自身作为监听器传入。",
+          "from": 4
+        },
+        {
+          "to": 7,
+          "text": "b.addActionListener(this) 的 this 指当前窗体；按钮是事件源。",
+          "from": 6
+        },
+        {
+          "to": 22,
+          "text": "原片段没有添加按钮或显示窗体，不能推断会弹出可点击的窗口。",
+          "from": 15
+        }
+      ],
+      "pitfall": "ActionListenerDemo 有返回类型 void，是普通方法，不会在创建对象时自动执行。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p107",
+        "ch06-p109"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P108",
+      "original": "public class ActionListenerFrame extends Frame\nimplements   ActionListener\n{\n    public void ActionListenerDemo()\n    {\n        Button b=new Button(“ok”);\n        b.addActionListener(this);\n    }\n    public void actionPerformed(ActionEvent e)\n    {  ……….}\n    ….\n}",
+      "output": "预期窗口（未实机操作）：点 ok 后控制台打印 ok。",
+      "modified": true,
+      "modNote": "保留普通方法并在入口调用，修正弯引号，填入回调、按钮添加和窗口代码。"
+    },
+    {
+      "id": "ch06-p109",
+      "lessonTitle": "监听器的三种写法",
+      "lessonPages": "P107–109",
+      "section": "6.4 · P109",
+      "title": "匿名内部类",
+      "path": "PPT示例/ch06_4_p109_ActionListenerFrame/ActionListenerFrame.java",
+      "tags": [
+        "ActionListener",
+        "匿名内部类"
+      ],
+      "summary": "在按钮注册处直接创建匿名监听器。",
+      "points": [
+        "new ActionListener(){...} 定义一个匿名实现类，同时创建其实例。",
+        "@Override 标记实现接口方法。}); 先结束匿名类，再结束注册调用。",
+        "按钮持有匿名对象，外层不必再承担同一接口。main 必须在构造器结束之后定义。"
+      ],
+      "lineNotes": [
+        {
+          "to": 10,
+          "text": "new ActionListener(){...} 定义一个匿名实现类，同时创建其实例。",
+          "from": 8
+        },
+        {
+          "to": 15,
+          "text": "@Override 标记实现接口方法。}); 先结束匿名类，再结束注册调用。",
+          "from": 11
+        },
+        {
+          "to": 26,
+          "text": "按钮持有匿名对象，外层不必再承担同一接口。main 必须在构造器结束之后定义。",
+          "from": 25
+        }
+      ],
+      "pitfall": "匿名类已经实现回调，外层若声明 implements ActionListener，则还得自行实现该方法。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p108",
+        "ch06-p111"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P109",
+      "original": "public class ActionListenerFrame extends Frame implements ActionListener {\n    public ActionListenerFrame(String title) {\n        Button b = new Button();\n        b.addActionListener(\n        //并非\"实例化接口\"，而是定义一个匿名实现类+ 立刻创建该类的对象\n        new ActionListener() {\n            @Override\n            public void actionPerformed(ActionEvent e) {\n                System.out.println(\"打印于匿名类\");\n            }\n        });\n        public static void main(String[] args) {\n            ActionListenerFrame alf = new ActionListenerFrame(\"ActionListenerFrame\");\n        }\n    }",
+      "output": "预期窗口（未实机操作）：点击按钮打印“打印于匿名类”。",
+      "modified": true,
+      "modNote": "去掉外层未实现的接口声明，将 main 移至构造器外，补齐导入、标题、显示与关闭。"
+    },
+    {
+      "id": "ch06-p111",
+      "section": "6.4 · P111",
+      "title": "ActionListenerFrame：按钮文字与命令",
+      "path": "PPT示例/ch06_4_p111_ActionListenerFrame/ActionListenerFrame.java",
+      "tags": [
+        "ActionEvent",
+        "getActionCommand",
+        "getSource"
+      ],
+      "summary": "点击最左上角的 7，为什么显示 0？把 setActionCommand(\" \"+i) 和回调中的 getActionCommand() 连起来看，再对照老师注释掉的 getLabel()。",
+      "points": [
+        "Label l 是成员，构造器创建它，回调也能访问它。",
+        "循环中 btnNames[i] 决定表面文字，\" \"+i 则生成带前导空格的内部编号。",
+        "每个按钮都注册同一个 this。回调只取 getActionCommand() 更新标签，没有真正计算。",
+        "注释中的 getSource() 取按钮，再读 getLabel() 就会得到 7。使用独立命令可避免修改界面文字时同时改分支逻辑。"
+      ],
+      "lineNotes": [
+        {
+          "to": 11,
+          "text": "Label l 是成员，构造器创建它，回调也能访问它。",
+          "from": 6
+        },
+        {
+          "to": 17,
+          "text": "循环中 btnNames[i] 决定表面文字，\" \"+i 则生成带前导空格的内部编号。",
+          "from": 14
+        },
+        {
+          "to": 32,
+          "text": "每个按钮都注册同一个 this。回调只取 getActionCommand() 更新标签，没有真正计算。",
+          "from": 20
+        },
+        {
+          "to": 34,
+          "text": "注释中的 getSource() 取按钮，再读 getLabel() 就会得到 7。使用独立命令可避免修改界面文字时同时改分支逻辑。",
+          "from": 33
+        }
+      ],
+      "pitfall": "本例只显示命令编号，不执行算术运算。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p107",
+        "ch06-p109",
+        "ch06-p108",
+        "ch06-p083"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P111",
+      "original": "public class ActionListenerFrame extends Frame\nimplements ActionListener\n{    Label l;\n    public ActionListenerFrame(String title) {\n        super(title);\n        setLayout(new BorderLayout());\n        l=new Label(\"0\",Label.RIGHT);\n        add(l,  BorderLayout.NORTH);\n        Panel p=new Panel();\n        p.setLayout(new GridLayout(4,4));\n        String[ ] btnNames={\"7\",\"8\",\"9\",\"/\",\"4\",\"5\",\"6\",\"X\",\"1\",\"2\",\"3\",\"-\",\"0\",\".\",\"C\",\"+\"};\n        for (int i=0;i<btnNames.length;i++) {\n            Button b=new Button(btnNames[i]);\n            b.setActionCommand(\" \"+i);\n            //思考\n            p.add(b);\n            b.addActionListener(this); }\n        add(p,”Center”);\n    }\n    public void actionPerformed(ActionEvent e)\n    { String id=e.getActionCommand();\n        l.setText(id);\n        //        Button b = (Button)e.getSource();\n        //        l.setText(b.getLabel());//获取按钮属性\n    }\n    public static void main(String[] args) {\n        ActionListenerFrame alf = new ActionListenerFrame(\"ActionListenerFrame\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：点击 7 后顶部标签变为带一个前导空格的 0；点击 + 后变成带一个前导空格的 15。",
+      "modified": true,
+      "modNote": "补充包导入、尺寸、显示和关闭代码，修正 Center 引号。"
+    },
+    {
+      "id": "ch06-p113",
+      "section": "6.4 · P113-114",
+      "title": "FocusListenerDemo：数字框失焦校验",
+      "path": "PPT示例/ch06_4_p113_FocusListenerDemo/FocusListenerDemo.java",
+      "tags": [
+        "FocusListener",
+        "NumberFormatException"
+      ],
+      "summary": "在数字框中输入 abc，再尝试切换到姓名框。",
+      "points": [
+        "numField 是成员变量，姓名框只在构造器中需要，两个框都注册 this。",
+        "getSource() 返回触发者，转为 Component 后才能读取名称。GAIN 和 LOST 打印的是控件名。",
+        "e.getSource()==numField 把校验限制在数字框。Integer.parseInt 成功时无需做什么。",
+        "解析 abc 抛 NumberFormatException，进入 requestFocus() 分支请求把焦点移回数字框。代码不检查身份证长度，也没有打印异常。"
+      ],
+      "lineNotes": [
+        {
+          "to": 16,
+          "text": "numField 是成员变量，姓名框只在构造器中需要，两个框都注册 this。",
+          "from": 4
+        },
+        {
+          "to": 29,
+          "text": "getSource() 返回触发者，转为 Component 后才能读取名称。GAIN 和 LOST 打印的是控件名。",
+          "from": 22
+        },
+        {
+          "to": 32,
+          "text": "e.getSource()==numField 把校验限制在数字框。Integer.parseInt 成功时无需做什么。",
+          "from": 30
+        },
+        {
+          "to": 36,
+          "text": "解析 abc 抛 NumberFormatException，进入 requestFocus() 分支请求把焦点移回数字框。代码不检查身份证长度，也没有打印异常。",
+          "from": 34
+        }
+      ],
+      "pitfall": "requestFocus() 是请求，能否成功取决于窗口和平台状态。 原稿未处理关窗，请在工作台停止程序。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p125"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P113-114",
+      "original": "import java.awt.*;\nimport java.awt.event.*;\nclass FocusListenerDemo extends Frame implements FocusListener\n{  TextField numField;\n    FocusListenerDemo(String title)\n    {  super(title);\n        Panel p=new Panel();\n        p.add(new Label(\"Please enter a number\"));\n        numField=new TextField(20);\n        numField.addFocusListener(this);\n        p.add(numField);\n        add(p,\"North\");\n        p=new Panel();\n        p.add(new Label(\"Please enter a name\"));\n        TextField nameField=new TextField(20);\n        nameField.addFocusListener(this);\n        p.add(nameField);\n        add(p,\"South\");\n        setSize(350,100);\n        setVisible(true);\n    }\n    public void focusGained(FocusEvent e)\n    {\n        Component c=(Component)e.getSource();\n        System.out.println(\"GAIN:\"+c.getName());\n    }\n    public void focusLost(FocusEvent e)\n    {  Component c=(Component)e.getSource();\n        System.out.println(\"LOST:\"+c.getName());\n        if(e.getSource()==numField)\n        try{\n            int i=Integer.parseInt(numField.getText());\n        }\n        catch(NumberFormatException e2)\n        {\n            numField.requestFocus();                         //让焦点停留在numField上\n        }\n    }\n    public static void main(String[] args)\n    {\n        new FocusListenerDemo(\"Focus Listner Demo\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：焦点改变时打印 GAIN 或 LOST 及组件名。非整数触发重新请求焦点，输入整数后可继续填写姓名。"
+    },
+    {
+      "id": "ch06-p117",
+      "section": "6.4 · P117",
+      "title": "KeyListenerDemo：三种键盘回调",
+      "path": "PPT示例/ch06_4_p117_KeyListenerDemo/KeyListenerDemo.java",
+      "tags": [
+        "KeyListener",
+        "键码",
+        "字符"
+      ],
+      "summary": "令窗口获得焦点，按下并释放字母键，比较三个回调。",
+      "points": [
+        "addKeyListener(this) 给窗体自身注册，真实键盘操作要注意焦点所在位置。",
+        "keyPressed 和 keyReleased 都读 getKeyCode()，A 键对应 65。",
+        "keyTyped 取字符，大小写会受输入状态影响。P116 的输入法现象是课堂观察，不同平台可能不同。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "addKeyListener(this) 给窗体自身注册，真实键盘操作要注意焦点所在位置。",
+          "from": 7
+        },
+        {
+          "to": 20,
+          "text": "keyPressed 和 keyReleased 都读 getKeyCode()，A 键对应 65。",
+          "from": 16
+        },
+        {
+          "to": 23,
+          "text": "keyTyped 取字符，大小写会受输入状态影响。P116 的输入法现象是课堂观察，不同平台可能不同。",
+          "from": 22
+        }
+      ],
+      "pitfall": "功能键可能只产生按下和释放事件，没有字符输入。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p098",
+        "ch06-p095"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P117",
+      "original": "import java.awt.*;\nimport java.awt.event.*;\nclass KeyListenerDemo extends Frame implements KeyListener\n{\n    KeyListenerDemo(String title)\n    {  super(title);\n        addKeyListener(this);\n        setSize(300,300);\n        setVisible(true);\n    }\n    public void keyPressed(KeyEvent e)\n    { System.out.println(\"Key Pressed:virtual key code=\"+e.getKeyCode());\n    }\n    public void keyReleased(KeyEvent e)\n    { System.out.println(\"Key Released:virtual key code=\"+e.getKeyCode());\n    }\n    public void keyTyped(KeyEvent e)\n    { System.out.println(\"Key typed:character=\"+e.getKeyChar());\n    }\n    public static void main(String[] args)\n    { new KeyListenerDemo(\"Key Listener Demo\");\n    }",
+      "output": "预期窗口（未实机操作）：输入小写 a 时通常依次打印按下键码 65、字符 a、释放键码 65。",
+      "modified": true,
+      "modNote": "补齐缺少的类结束括号和关窗监听器。"
+    },
+    {
+      "id": "ch06-p121",
+      "section": "6.4 · P121-122",
+      "title": "MouseListenerDemo：鼠标、移动和菜单",
+      "path": "PPT示例/ch06_4_p121_MouseListenerDemo/MouseListenerDemo.java",
+      "tags": [
+        "MouseListener",
+        "MouseMotionListener",
+        "PopupMenu"
+      ],
+      "summary": "比较移动、拖动、点击和触发弹出菜单时的回调。",
+      "points": [
+        "popup 是成员，构造器建立三个菜单项和分隔线，add(popup) 让菜单归属此窗体。",
+        "addMouseListener 负责进出、按下、释放、单击；addMouseMotionListener 负责移动、拖动。两次注册缺一不可。",
+        "按下和释放时分别问 isPopupTrigger()，适应不同平台的触发时机。",
+        "e.getComponent() 给出坐标原点，getX()、getY() 给出偏移。拖动消息中没有空格，按原文保留。"
+      ],
+      "lineNotes": [
+        {
+          "to": 14,
+          "text": "popup 是成员，构造器建立三个菜单项和分隔线，add(popup) 让菜单归属此窗体。",
+          "from": 5
+        },
+        {
+          "to": 16,
+          "text": "addMouseListener 负责进出、按下、释放、单击；addMouseMotionListener 负责移动、拖动。两次注册缺一不可。",
+          "from": 15
+        },
+        {
+          "to": 35,
+          "text": "按下和释放时分别问 isPopupTrigger()，适应不同平台的触发时机。",
+          "from": 30
+        },
+        {
+          "to": 33,
+          "text": "e.getComponent() 给出坐标原点，getX()、getY() 给出偏移。拖动消息中没有空格，按原文保留。",
+          "from": 32
+        }
+      ],
+      "pitfall": "普通移动只触发运动监听器，不能只注册 MouseListener。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p099"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P121-122",
+      "original": "import java.awt.*;\nimport java.awt.event.*;\nclass MouseListenerDemo extends Frame implements MouseListener,MouseMotionListener\n{\n    PopupMenu popup;\n    MouseListenerDemo(String title)\n    {\n        super(title);\n        popup=new PopupMenu(\"Hello\");\n        popup.add(new MenuItem(\"First\"));\n        popup.add(new MenuItem(\"Second\"));\n        popup.addSeparator();\n        popup.add(new MenuItem(\"Third\"));\n        add(popup);\n        addMouseListener(this);\n        addMouseMotionListener(this);\n        setSize(100,100);\n        setVisible(true);\n    }\n    public void mouseEntered(MouseEvent e)\n    {\n        System.out.println(\"Mouse Entered\");      }\n    public void mouseExited(MouseEvent e)\n    {  System.out.println(\"Mouse Exited\"); }\n    public void mousePressed(MouseEvent e)\n    { System.out.println(\"Mouse Pressed\");\n        if(e.isPopupTrigger())\n        popup.show(e.getComponent(),e.getX(),e.getY())；\n    }\n    public void mouseReleased(MouseEvent e)\n    { System.out.println(\"Mouse Released\");\n        if(e.isPopupTrigger())\n        popup.show(e.getComponent(),e.getX(),e.getY()); }\n    public void mouseClicked(MouseEvent e)\n    { System.out.println(\"Mouse Clicked\"); }\n    public void mouseMoved(MouseEvent e)\n    { System.out.println(\"Mouse Moved\");      }\n    public void mouseDragged(MouseEvent e)\n    { System.out.println(\"MouseDragged\");}\n    public static void main(String[] args)\n    {new MouseListenerDemo(\"Mouse Listener Demo\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：移入、移动和拖动分别打印 Mouse Entered、Mouse Moved 和 MouseDragged。系统弹出手势触发三项菜单。",
+      "modified": true,
+      "modNote": "将中文分号替换为英文分号，补充关窗监听器。"
+    },
+    {
+      "id": "ch06-p125",
+      "section": "6.4 · P125",
+      "title": "TextListenerDemo：限制输入长度",
+      "path": "PPT示例/ch06_4_p125_TextListenerDemo/TextListenerDemo.java",
+      "tags": [
+        "TextListener",
+        "substring",
+        "插入点"
+      ],
+      "summary": "输入第九个字符，观察课件如何用文本事件限制长度。",
+      "points": [
+        "new TextField(10) 指显示宽度；长度上限 8 来自条件判断。",
+        "getSource() 取本次改变的文本框；getCaretPosition() 先保存插入点。",
+        "substring(0,text.length()-1) 每次只删末尾一个字符，不能保证粘贴长文本时一次就截到 8，也未必删除刚在中间插入的字符。",
+        "setText 改内容后再恢复插入点。代码改文本也可能再次触发事件，要靠条件终止。"
+      ],
+      "lineNotes": [
+        {
+          "to": 10,
+          "text": "new TextField(10) 指显示宽度；长度上限 8 来自条件判断。",
+          "from": 9
+        },
+        {
+          "to": 19,
+          "text": "getSource() 取本次改变的文本框；getCaretPosition() 先保存插入点。",
+          "from": 16
+        },
+        {
+          "to": 20,
+          "text": "substring(0,text.length()-1) 每次只删末尾一个字符，不能保证粘贴长文本时一次就截到 8，也未必删除刚在中间插入的字符。",
+          "from": 20
+        },
+        {
+          "to": 21,
+          "text": "setText 改内容后再恢复插入点。代码改文本也可能再次触发事件，要靠条件终止。",
+          "from": 21
+        }
+      ],
+      "pitfall": "length() 计的是 UTF-16 代码单元。粘贴多字符和中间插入都值得单独测试。 原稿未处理关窗，请在工作台停止程序。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p047",
+        "ch06-p046b",
+        "ch06-p113"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P125",
+      "original": "import java.awt.*;\nimport java.awt.event.*;\nclass TextListenerDemo extends Frame implements TextListener\n{  TextListenerDemo(String title)\n    { super(title);\n        Panel p=new Panel();\n        p.setLayout(new FlowLayout(FlowLayout.LEFT));\n        p.add(new Label(\"Please enter a name(8 chars maximum):\"));\n        TextField nameField=new TextField(10);\n        nameField.addTextListener(this);\n        p.add(nameField);\n        add(p,\"North\");\n        setSize(400,400);\n        setVisible(true);  }\n    public void textValueChanged(TextEvent e)\n    { TextField tf=(TextField)e.getSource();\n        String text=tf.getText();\n        if(text.length()>8)     //text.length=9也是一样的道理\n        { int cp=tf.getCaretPosition();\n            tf.setText(text.substring(0,text.length()-1));\n            tf.setCaretPosition(cp);   }}\n    public static void main(String[] args)\n    { new TextListenerDemo(\"Text Listener Demo\");\n    }\n}",
+      "output": "预期窗口（未实机操作）：输入 123456789 后，末尾的 9 会被删除；试在字符串中间插入，比较被删位置。"
+    },
+    {
+      "id": "ch06-p127",
+      "partOf": "ch06-p130",
+      "section": "6.4 · P127",
+      "title": "关闭窗口还是退出整个程序",
+      "path": "PPT示例/ch06_4_p127_WindowClosingDemo/WindowClosingDemo.java",
+      "tags": [
+        "WindowEvent",
+        "dispose",
+        "System.exit"
+      ],
+      "summary": "比较退出整个进程与只释放事件源窗口两种方式。",
+      "points": [
+        "为窗口注册适配器，收到关闭请求时回调并打印提示。",
+        "System.exit(0) 请求正常终止当前 JVM。",
+        "事件对象持有目标窗口引用。dispose() 只释放该窗口的本地资源，这里正常退出后无法执行到它。"
+      ],
+      "lineNotes": [
+        {
+          "to": 9,
+          "text": "为窗口注册适配器，收到关闭请求时回调并打印提示。",
+          "from": 7
+        },
+        {
+          "to": 11,
+          "text": "System.exit(0) 请求正常终止当前 JVM。",
+          "from": 11
+        },
+        {
+          "to": 13,
+          "text": "事件对象持有目标窗口引用。dispose() 只释放该窗口的本地资源，这里正常退出后无法执行到它。",
+          "from": 13
+        }
+      ],
+      "pitfall": "正常退出 JVM 后不会再执行下一行 dispose()。要观察仅释放当前窗口，先注释 System.exit(0)。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p130",
+        "ch06-p142"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P127",
+      "original": "public void windowClosing(WindowEvent e) {\n    System.out.println(\" window Closing.\");\n\n    System.exit(0);             //关闭窗口——完全退出程序\n\n    e.getWindow().dispose();    //关闭窗口——仅释放窗口的原生资源\n}",
+      "output": "预期窗口（未实机操作）：单击关闭按钮后先打印一行 window Closing.，然后退出 Java 进程。",
+      "modified": true,
+      "modNote": "将课件片段放进独立窗体，补齐导入、入口、布局和关闭监听器。"
+    },
+    {
+      "id": "ch06-p130",
+      "lessonTitle": "窗口关闭与 WindowAdapter",
+      "lessonPages": "P127, P130",
+      "section": "6.4 · P130",
+      "title": "MyWindowAdapter：只改关闭回调",
+      "path": "PPT示例/ch06_4_p130_WindowDemo/WindowDemo.java",
+      "tags": [
+        "WindowAdapter",
+        "适配器"
+      ],
+      "summary": "把关闭操作写进独立的 WindowAdapter 子类，再注册给窗口。",
+      "points": [
+        "继承适配器后只覆写 windowClosing，System.exit(0) 表示退出进程。",
+        "new MyWindowAdapter() 只创建对象；addWindowListener(mwa) 才把它和窗口关联。"
+      ],
+      "lineNotes": [
+        {
+          "to": 6,
+          "text": "继承适配器后只覆写 windowClosing，System.exit(0) 表示退出进程。",
+          "from": 4
+        },
+        {
+          "to": 12,
+          "text": "new MyWindowAdapter() 只创建对象；addWindowListener(mwa) 才把它和窗口关联。",
+          "from": 11
+        }
+      ],
+      "pitfall": "继承适配器后方法拼错可能变成新方法，建议用 @Override 检查。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p127",
+        "ch06-p142"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P130",
+      "original": "class MyWindowAdapter extends WindowAdapter\n{ public void windowClosing(WindowEvent e)\n    {System.exit(0);}\n}\nclass WindowDemo extends Frame\n{  WindowDemo(String title)\n    { super(title);\n        MyWindowAdapter mwa=new MyWindowAdapter();\n        addWindowListener(mwa);\n        ……….\n    }\n}",
+      "output": "预期窗口（未实机操作）：出现标题为 Adapter 的窗口，单击关闭按钮结束程序。",
+      "modified": true,
+      "modNote": "补齐导入、窗口尺寸与显示，将 WindowDemo 设为 public 并添加 main。"
+    },
+    {
+      "id": "ch06-p140",
+      "partOf": "ch06-p144",
+      "section": "6.5 · P140",
+      "title": "JComponent 与 JLabel 的继承关系",
+      "path": "PPT示例/ch06_5_p140_SwingTypes/SwingTypes.java",
+      "tags": [
+        "JLabel",
+        "JComponent",
+        "Container"
+      ],
+      "summary": "读取两个 Swing 类的直接父类，再判断 JFrame 是不是普通 Swing 组件。",
+      "points": [
+        "JLabel 是 JComponent 的子类。",
+        "JComponent 的直接父类是 java.awt.Container。",
+        "JFrame 不在 JComponent 这条继承链上。"
+      ],
+      "lineNotes": [
+        {
+          "to": 5,
+          "text": "JLabel 是 JComponent 的子类。",
+          "from": 5
+        },
+        {
+          "to": 6,
+          "text": "JComponent 的直接父类是 java.awt.Container。",
+          "from": 6
+        },
+        {
+          "to": 7,
+          "text": "JFrame 不在 JComponent 这条继承链上。",
+          "from": 7
+        }
+      ],
+      "pitfall": "原图 Jcomponent 的 C 应大写；JFrame 是顶层窗口，继承自 AWT Frame。",
+      "relatedFiles": [],
+      "relatedIds": [],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "6、图形用户接口GUI.pdf · P140",
+      "original": "public abstract class Jcomponent implements Serializable\n{  ………..\n}\npublic class JLabel extends Jcomponent implements …..\n{………\n}",
+      "output": "javax.swing.JComponent\njava.awt.Container\nfalse",
+      "modified": true,
+      "modNote": "按课件声明节选补成独立示例，使用 JDK 中的实际类。"
+    },
+    {
+      "id": "ch06-p142",
+      "partOf": "ch06-p144",
+      "section": "6.5 · P142",
+      "title": "WindowConstants 四个常量",
+      "path": "PPT示例/ch06_5_p142_CloseModes/CloseModes.java",
+      "tags": [
+        "WindowConstants",
+        "关闭策略"
+      ],
+      "summary": "用 Swing 接口名读取四种关闭常量，比较 P144 的 JDialog 限制。",
+      "points": [
+        "0 是不执行默认关闭，1 为隐藏，2 为释放窗口资源。",
+        "3 表示退出程序，不能因为常量可见就认定所有窗口都支持。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "0 是不执行默认关闭，1 为隐藏，2 为释放窗口资源。",
+          "from": 5
+        },
+        {
+          "to": 8,
+          "text": "3 表示退出程序，不能因为常量可见就认定所有窗口都支持。",
+          "from": 8
+        }
+      ],
+      "pitfall": "隐藏窗口保留资源；释放窗口不等于强制退出所有窗口。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p130",
+        "ch06-p144"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "6、图形用户接口GUI.pdf · P142",
+      "original": "public interface WindowConstants\n{\n    public static final int DO_NOTHING_ON_CLOSE = 0;\n    //什么也不做\n    public static final int HIDE_ON_CLOSE = 1; //隐藏窗口\n    public static final int DISPOSE_ON_CLOSE = 2;\n    //隐藏当前窗口，释放窗口占用的其他资源\n    public static final int EXIT_ON_CLOSE = 3;\n    //结束程序运行\n}",
+      "output": "0\n1\n2\n3",
+      "modified": true,
+      "modNote": "原文为接口声明，练习直接引用 JDK 接口并打印四个常量。"
+    },
+    {
+      "id": "ch06-p144",
+      "section": "6.5 · P144-145",
+      "title": "JDialogDemo：两处独立错误",
+      "path": "PPT示例/ch06_5_p144_JDialogDemo/JDialogDemo.java",
+      "tags": [
+        "JDialog",
+        "构造方法",
+        "IllegalArgumentException"
+      ],
+      "summary": "先定位构造器参数问题，再判断单击按钮时哪一种关闭策略会抛异常。",
+      "points": [
+        "String s 是必传参数，但 super(\"User Login\") 使用固定标题。",
+        "jb.addActionListener(this) 让按钮回调到当前窗体；new JDialog(this,...,false) 的最后一个参数表明它是非模态的。",
+        "先 setVisible(true)，后设置关闭操作。错误发生在设置时，不用等用户关闭。可将参数改为 DISPOSE_ON_CLOSE。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "String s 是必传参数，但 super(\"User Login\") 使用固定标题。",
+          "from": 6
+        },
+        {
+          "to": 13,
+          "text": "jb.addActionListener(this) 让按钮回调到当前窗体；new JDialog(this,...,false) 的最后一个参数表明它是非模态的。",
+          "from": 12
+        },
+        {
+          "to": 24,
+          "text": "先 setVisible(true)，后设置关闭操作。错误发生在设置时，不用等用户关闭。可将参数改为 DISPOSE_ON_CLOSE。",
+          "from": 23
+        },
+        {
+          "from": 29,
+          "to": 29,
+          "text": "main 传入零个参数，但上面唯一的构造器要求一个 String。先修正这里，才能进入事件处理阶段。"
+        }
+      ],
+      "pitfall": "JDialog 只支持 DO_NOTHING_ON_CLOSE、HIDE_ON_CLOSE 和 DISPOSE_ON_CLOSE。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p065",
+        "ch06-p063",
+        "ch06-p142",
+        "ch06-p130"
+      ],
+      "kind": "error",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P144-145",
+      "original": "import javax.swing.*;\nimport java.awt.event.*;\nimport java.awt.*;\npublic class JDialogDemo extends JFrame implements ActionListener\n{\n    public JDialogDemo(String s)\n    {   super(\"User Login\");\n        JButton jb=new JButton(\"click me\");\n        JPanel jp=new JPanel();\n        jp.add(jb);\n        add(jp);\n        jb.addActionListener(this);\n        this.setSize(400,100);                        //设置框架尺寸\n        this.setBackground(java.awt.Color.lightGray);\n        //设置框架背景颜色\n        this.setLocation(300,240);                    //框架显示在屏幕位置\n        this.setVisible(true); //显示框架\n    }\n    public void actionPerformed(ActionEvent e)\n    {\n        JDialog jd=new JDialog(this,\"are you sure\",false);\n        jd.setSize(100,100);\n        jd.setVisible(true);\n        jd.setDefaultCloseOperation(EXIT_ON_CLOSE);\n        //缺省值为HIDE_ON_CLOSE\n    }\n    public static void main(String[] args)\n    {\n        new JDialogDemo();\n    }\n}",
+      "output": "编译失败：JDialogDemo 的构造器需要 String，实际未传参数。仅补齐参数后，单击按钮会在设置关闭策略时抛出 IllegalArgumentException。",
+      "solution": "import javax.swing.*;\nimport java.awt.event.*;\nimport java.awt.*;\npublic class JDialogDemo extends JFrame implements ActionListener\n{\n    public JDialogDemo(String s)\n    {   super(\"User Login\");\n        JButton jb=new JButton(\"click me\");\n        JPanel jp=new JPanel();\n        jp.add(jb);\n        add(jp);\n        jb.addActionListener(this);\n        this.setSize(400,100);                        //设置框架尺寸\n        this.setBackground(java.awt.Color.lightGray);\n        //设置框架背景颜色\n        this.setLocation(300,240);                    //框架显示在屏幕位置\n        setDefaultCloseOperation(DISPOSE_ON_CLOSE);\n        this.setVisible(true); //显示框架\n    }\n    public void actionPerformed(ActionEvent e)\n    {\n        JDialog jd=new JDialog(this,\"are you sure\",false);\n        jd.setSize(100,100);\n        jd.setDefaultCloseOperation(DISPOSE_ON_CLOSE);\n        jd.setVisible(true);\n        //缺省值为HIDE_ON_CLOSE\n    }\n    public static void main(String[] args)\n    {\n        new JDialogDemo(\"User Login\");\n    }\n}\n",
+      "solutionOutput": "预期窗口（未实机操作）：出现 User Login 主窗口，单击 click me 弹出非模态对话框。两者均可从标题栏关闭。",
+      "hints": [
+        "比对 main 里的 new 与构造器形参。",
+        "JDialog 不能使用 EXIT_ON_CLOSE。把合法的关闭策略放在对话框显示之前。"
+      ]
+    },
+    {
+      "id": "ch06-p146",
+      "section": "6.5 · P146",
+      "title": "JButtonDemo：按钮图标",
+      "path": "PPT示例/ch06_5_p146_JButtonDemo/JButtonDemo.java",
+      "tags": [
+        "JButton",
+        "ImageIcon",
+        "UIManager"
+      ],
+      "summary": "检查本地图标是否加载成功，加载失败时尝试使用当前外观的信息图标。",
+      "points": [
+        "相对路径由运行时工作目录解析。new ImageIcon(...) 建图标对象，不能据此认定文件已加载成功。",
+        "把文字和图标一起传给 JButton，只创建按钮，没有额外的 JLabel。",
+        "jp.add(jb) 再 jf.add(jp) 构成两级容器结构。构造器完成显示，入口只创建示例对象。"
+      ],
+      "lineNotes": [
+        {
+          "to": 7,
+          "text": "相对路径由运行时工作目录解析。new ImageIcon(...) 建图标对象，不能据此认定文件已加载成功。",
+          "from": 7
+        },
+        {
+          "to": 10,
+          "text": "把文字和图标一起传给 JButton，只创建按钮，没有额外的 JLabel。",
+          "from": 8
+        },
+        {
+          "to": 17,
+          "text": "jp.add(jb) 再 jf.add(jp) 构成两级容器结构。构造器完成显示，入口只创建示例对象。",
+          "from": 12
+        }
+      ],
+      "pitfall": "图像文件按运行时工作目录解析；文件不存在时 ImageIcon 对象仍然可以创建。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p149"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P146",
+      "original": "import java.awt.*;\nimport javax.swing.*;\npublic class JButtonDemo\n{   public JButtonDemo()\n    {\n        JFrame jf=new JFrame(\"这是我的一个实例\");\n        ImageIcon icon=new ImageIcon(\"picture.jpg\");\n        JButton jb=new JButton(\"图标按钮\",icon);\n        JPanel jp=new JPanel();\n        jp.add(jb);\n        jf.add(jp);\n        jf.setSize(100,100);\n        jf.setVisible(true);\n    }\n    public static void main(String[] args)\n    {  new JButtonDemo();    }\n}",
+      "output": "预期窗口（未实机操作）：显示“图标按钮”。若缺少 picture.jpg，使用当前外观提供的信息图标（可用时）。",
+      "modified": true,
+      "modNote": "原图 picture.jpg 未随课件提供；补入系统图标备选、pack 和窗口关闭策略。"
+    },
+    {
+      "id": "ch06-p147",
+      "partOf": "ch06-p149",
+      "section": "6.5 · P147-148",
+      "title": "ButtonGroup 的接口与继承位置",
+      "path": "PPT示例/ch06_5_p147_GroupDemo/GroupDemo.java",
+      "tags": [
+        "ButtonGroup",
+        "JRadioButton",
+        "互斥"
+      ],
+      "summary": "让同组按钮依次选中，再移出其中一个，检查组内成员数。",
+      "points": [
+        "创建两个单选按钮并加入同一组，A 初始选中。",
+        "选中 B 后由分组自动取消 A 的选中状态。",
+        "remove 从逻辑分组移除 B，组中只剩 A。"
+      ],
+      "lineNotes": [
+        {
+          "to": 9,
+          "text": "创建两个单选按钮并加入同一组，A 初始选中。",
+          "from": 5
+        },
+        {
+          "to": 11,
+          "text": "选中 B 后由分组自动取消 A 的选中状态。",
+          "from": 10
+        },
+        {
+          "to": 13,
+          "text": "remove 从逻辑分组移除 B，组中只剩 A。",
+          "from": 12
+        }
+      ],
+      "pitfall": "ButtonGroup 直接继承 Object，本身不是可加入容器的可视组件。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p149"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "6、图形用户接口GUI.pdf · P147-148",
+      "original": "public class ButtonGroup extends Object implements Serializable\n{    public ButtonGroup()\n    public void add(AbstractButton b)\n    public void remove(AbstractButton b)\n}",
+      "output": "false,true\n1",
+      "modified": true,
+      "modNote": "用实际的 ButtonGroup 类演示原声明中的 add 和 remove。"
+    },
+    {
+      "id": "ch06-p149",
+      "lessonPages": "P147–151",
+      "section": "6.5 · P149-151",
+      "title": "ButtonGroupAnimals：选择动物切换图片",
+      "path": "PPT示例/ch06_5_p149_ButtonGroupAnimals/ButtonGroupAnimals.java",
+      "tags": [
+        "ButtonGroup",
+        "JRadioButton",
+        "ImageIcon",
+        "ActionListener"
+      ],
+      "summary": "从按钮的动作命令生成文件名，更新右侧标签的图片或文字。",
+      "points": [
+        "P149：五个字符串用作文件名。按钮文字是中文，setActionCommand 绑定英文名，setSelected(true) 指定初始项。",
+        "五次 group.add(...) 建立互斥关系，分组本身不负责在界面上排按钮。",
+        "P150：五次注册都指向当前窗体。GridLayout(0,1) 固定一列，行数随组件数增加。",
+        "按钮面板加入 LINE_START，预览标签加入中央。picture 是成员变量，回调能直接使用。",
+        "P151：getActionCommand() 取英文名，拼接目录和后缀。picture.setIcon(icon) 更新同一个标签，无需再造窗口。"
+      ],
+      "lineNotes": [
+        {
+          "to": 25,
+          "text": "P149：五个字符串用作文件名。按钮文字是中文，setActionCommand 绑定英文名，setSelected(true) 指定初始项。",
+          "from": 15
+        },
+        {
+          "to": 31,
+          "text": "五次 group.add(...) 建立互斥关系，分组本身不负责在界面上排按钮。",
+          "from": 26
+        },
+        {
+          "to": 42,
+          "text": "P150：五次注册都指向当前窗体。GridLayout(0,1) 固定一列，行数随组件数增加。",
+          "from": 32
+        },
+        {
+          "to": 49,
+          "text": "按钮面板加入 LINE_START，预览标签加入中央。picture 是成员变量，回调能直接使用。",
+          "from": 48
+        },
+        {
+          "to": 57,
+          "text": "P151：getActionCommand() 取英文名，拼接目录和后缀。picture.setIcon(icon) 更新同一个标签，无需再造窗口。",
+          "from": 54
+        },
+        {
+          "from": 51,
+          "to": 52,
+          "text": "给主窗口设置释放资源的关闭策略，再显示窗口。"
+        }
+      ],
+      "pitfall": "按钮必须加入分组并逐个加入容器。仅设置选中状态不会触发 actionPerformed。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch06-p147",
+        "ch06-p146"
+      ],
+      "kind": "runnable",
+      "gui": true,
+      "deterministic": false,
+      "sourceNote": "6、图形用户接口GUI.pdf · P149-151",
+      "original": "import javax.swing.*;\nimport java.awt.event.*;\nimport java.awt.*;\npublic class ButtonGroupAnimals extends JFrame\nimplements ActionListener {\n    static String goatString = \"goat\";\n    static String catString = \"cat\";\n    static String dogString = \"dog\";\n    static String parrotString = \"parrot\";\n    static String pigString = \"pig\";\n    JLabel picture;\n    public ButtonGroupAnimals()\n    {   super(\"显示动物举例\");\n        //Create the radio buttons.\n        JRadioButton goatButton = new JRadioButton(\"山羊\");\n        goatButton.setActionCommand(goatString);\n        goatButton.setSelected(true);\n        JRadioButton catButton = new JRadioButton(\"小猫\");\n        catButton.setActionCommand(catString);\n        JRadioButton dogButton = new JRadioButton(\"小狗\");\n        dogButton.setActionCommand(dogString);\n        JRadioButton parrotButton = new JRadioButton(\"鹦鹉\");\n        parrotButton.setActionCommand(parrotString);\n        JRadioButton pigButton = new JRadioButton(\"小猪\");\n        pigButton.setActionCommand(pigString);\n        ButtonGroup group = new ButtonGroup();\n        group.add(goatButton);\n        group.add(catButton);\n        group.add(dogButton);\n        group.add(parrotButton);\n        group.add(pigButton);\n        goatButton.addActionListener(this);\n        catButton.addActionListener(this);\n        dogButton.addActionListener(this);\n        parrotButton.addActionListener(this);\n        pigButton.addActionListener(this);\n        ImageIcon icon=new ImageIcon(\"images/\"+ goatString+\".jpg\");\n        picture = new JLabel(icon);\n        JPanel radioPanel = new JPanel(new GridLayout(0, 1));\n        radioPanel.add(goatButton);\n        radioPanel.add(catButton);\n        radioPanel.add(dogButton);\n        radioPanel.add(parrotButton);\n        radioPanel.add(pigButton);\n        add(radioPanel, BorderLayout.LINE_START);\n        add(picture, BorderLayout.CENTER);\n        this.setSize(600,600);\n        this.setVisible(true);\n    }\n    public void actionPerformed(ActionEvent e) {\n        ImageIcon icon=new ImageIcon(\"images/\"+\n        e.getActionCommand()+\".jpg\");\n        picture.setIcon(icon);\n    }\n    public static void main(String[] args) {\n        new ButtonGroupAnimals();\n    }\n}",
+      "output": "预期窗口（未实机操作）：初选山羊。选择小猫时尝试显示 images/cat.jpg，缺图则显示“小猫 · cat.jpg”。",
+      "modified": true,
+      "modNote": "课件未附五张图片；保留原相对路径，缺图时显示动物名和文件名，并补充关闭策略。"
+    }
+  ]
+}

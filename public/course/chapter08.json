@@ -1,0 +1,238 @@
+{
+  "id": "ch08",
+  "title": "第 8 章 · 输入输出流",
+  "subtitle": "文件字节流与缓冲流",
+  "examples": [
+    {
+      "id": "ch08-p023",
+      "section": "8.4 · P23",
+      "title": "FileInputStream：逐字节读取 FileTest.java",
+      "path": "PPT示例/ch08_4_p023_FileInput/FileInput.java",
+      "tags": [
+        "FileInputStream",
+        "read",
+        "available",
+        "字节",
+        "编码",
+        "IOException"
+      ],
+      "summary": "读取的是 FileTest.java 的文本，不会运行它。课件没有给出该文件的内容，配套文件用一行 ASCII 源码做输入。",
+      "points": [
+        "P13 的 read() 用 -1 表示到达流末尾。一般的输入流不能靠 available() 判断文件总长或结束。",
+        "按课件提示把配套文件的注释换成汉字。UTF-8 汉字由多个字节组成，逐字节强转不能完成解码。"
+      ],
+      "lineNotes": [
+        {
+          "from": 4,
+          "to": 4,
+          "text": "main 声明可能抛出 IOException。找不到文件时，创建输入流就会失败。"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "text": "相对路径从运行目录解析。点下方「配套」可以核对实际输入文件。"
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "text": "对这个刚打开的小文件，available() 给出当前剩余可读字节数。循环变量 i 记录已经处理的字节数。"
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "text": "read() 读一个字节，正常返回 0～255。强转成 char 后逐个 print，换行也来自文件本身。"
+        },
+        {
+          "from": 14,
+          "to": 14,
+          "text": "关闭文件输入流，释放该文件占用的系统资源。"
+        }
+      ],
+      "pitfall": "先创建练习再修改同一目录的配套文件。FileTest.java 也参与文件夹编译，试汉字时可写在注释里。",
+      "relatedFiles": [
+        "PPT示例/ch08_4_p023_FileInput/FileTest.java"
+      ],
+      "relatedIds": [
+        "ch08-p024",
+        "ch08-p026"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "8、输入输出流.pdf · P23",
+      "original": "import java.io.*;\npublic class FileInput\n{\n    public static void main(String[] args) throws IOException //异常\n    {\n        FileInputStream in = new FileInputStream(\"FileTest.java\");          //创建流\n        int length = in.available();   //获得流中字节数(文件长度)\n        char c;\n        for(int i = 0; i < length; i++)\n        {\n            c = (char)in.read(); //读取一个字节(实验一下汉字)\n            System.out.print(c);\n        }\n        in.close();           //关闭流\n    }\n}",
+      "output": "class FileTest {} // ABC"
+    },
+    {
+      "id": "ch08-p024",
+      "section": "8.4 · P24",
+      "title": "FileOutputStream：把 a 到 z 写入 abc.txt",
+      "path": "PPT示例/ch08_4_p024_FileOutput/FileOutput.java",
+      "tags": [
+        "FileOutputStream",
+        "write",
+        "abc.txt",
+        "字节",
+        "输出"
+      ],
+      "summary": "程序没有 println。请看输出文件：26 个连续小写英文字母，末尾没有换行。原件运行时写入临时目录。要查看结果，先创建练习再运行，在「文件」刷新文件树，打开该练习目录下的 abc.txt。",
+      "points": [
+        "P16 的 write(int) 一次写一个字节；它与向控制台打印整数的 println(int) 不同。",
+        "与 P27 对照，循环相同，接收 write 调用的对象不同。"
+      ],
+      "lineNotes": [
+        {
+          "from": 4,
+          "to": 5,
+          "text": "文件打开、写入和关闭都可能抛出 IOException；这里交给 main 的调用方处理。"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "text": "以覆盖方式打开 abc.txt。文件不存在则创建，已经存在则清空原内容。"
+        },
+        {
+          "from": 9,
+          "to": 9,
+          "text": "字符参与整数运算。i 从 97 到 122，条件中的等号保证最后的 z 也会写入。"
+        },
+        {
+          "from": 11,
+          "to": 11,
+          "text": "write(int) 只写低八位。写入的是字母 a 对应的一个字节，而不是数字串 97。"
+        },
+        {
+          "from": 13,
+          "to": 13,
+          "text": "结束写入并关闭文件流。控制台没有字母输出，因为目标流指向文件。"
+        }
+      ],
+      "pitfall": "重复运行会覆盖同名文件，不会在原有 26 个字母后追加。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch08-p023",
+        "ch08-p027"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "8、输入输出流.pdf · P24",
+      "original": "import java.io.*;\npublic class FileOutput\n{\n    public static void main(String[] args) throws IOException\n    //异常\n    {\n        FileOutputStream out = new FileOutputStream(\"abc.txt\");\n        //创建流\n        for(int i = 'a'; i <= 'z'; i++)\n        {\n            out.write(i);       //写入一个字节\n        }\n        out.close();        //关闭流\n    }\n}",
+      "output": "实测：控制台无输出。abc.txt 共 26 字节，末尾无换行：\nabcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "id": "ch08-p026",
+      "section": "8.4 · P26",
+      "title": "BufferedInputStream：读出自己的源文件",
+      "path": "PPT示例/ch08_4_p026_FileInput/FileInput.java",
+      "tags": [
+        "BufferedInputStream",
+        "FileInputStream",
+        "read",
+        "缓冲区"
+      ],
+      "summary": "P23 读取另一个文件，P26 则读取 FileInput.java 自身。控制台打印的就是当前源码。",
+      "points": [
+        "缓冲减少底层读取次数，循环中每次 read() 依然只返回一个字节。",
+        "参考输出是原文件的内容。修改源码后，运行前保存会使打印内容随之变化。"
+      ],
+      "lineNotes": [
+        {
+          "from": 4,
+          "to": 4,
+          "text": "先打开当前目录的 FileInput.java，得到连接文件的字节输入流。"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "text": "把文件流交给缓冲流。外层可以一次从底层读入一批字节，后续请求先取缓冲区中的字节。"
+        },
+        {
+          "from": 6,
+          "to": 8,
+          "text": "本例仍用 available() 控制循环，适用于这里的小文件。缓冲流没有把字节数换成字符数。"
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "text": "只向 bufIn 取字节。直接混用 in.read() 可能越过已预读但还没消费的内容。"
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "text": "关闭外层缓冲流会一并关闭底层文件流。原文保留了第二次关闭。"
+        }
+      ],
+      "pitfall": "缓冲只改变读法，不负责字符解码。若文件中加入汉字，仍可能出现乱码。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch08-p023",
+        "ch08-p027"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": true,
+      "sourceNote": "8、输入输出流.pdf · P26",
+      "original": "import java.io.*;\npublic class FileInput\n{   public static void main(String[] args) throws IOException\n    {   FileInputStream in = new FileInputStream(\"FileInput.java\");\n        BufferedInputStream bufIn = new BufferedInputStream(in);\n        int length = bufIn.available();\n        char c;\n        for(int i = 0; i < length; i++)\n        {\n            c = (char)bufIn.read();\n            System.out.print(c);\n        }\n        bufIn.close();\n        in.close();\n    }\n}",
+      "output": "import java.io.*;\npublic class FileInput\n{   public static void main(String[] args) throws IOException\n    {   FileInputStream in = new FileInputStream(\"FileInput.java\");\n        BufferedInputStream bufIn = new BufferedInputStream(in);\n        int length = bufIn.available();\n        char c;\n        for(int i = 0; i < length; i++)\n        {\n            c = (char)bufIn.read();\n            System.out.print(c);\n        }\n        bufIn.close();\n        in.close();\n    }\n}"
+    },
+    {
+      "id": "ch08-p027",
+      "section": "8.4 · P27",
+      "title": "BufferedOutputStream：缓冲写入与关闭",
+      "path": "PPT示例/ch08_4_p027_FileOutput/FileOutput.java",
+      "tags": [
+        "BufferedOutputStream",
+        "FileOutputStream",
+        "flush",
+        "close",
+        "缓冲区",
+        "abc.txt"
+      ],
+      "summary": "与 P24 写入完全相同的 26 个字节。区别在于数据先交给缓冲流，关闭时再将剩余内容送往文件。原件运行时写入临时目录。要查看结果，先创建练习再运行，在「文件」刷新文件树，打开该练习目录下的 abc.txt。",
+      "points": [
+        "P27 的断点对比：看循环结束和 bufOut.close() 执行后两个时刻，比较 abc.txt 的长度。",
+        "程序只写文件，没有向标准输出写入字母。"
+      ],
+      "lineNotes": [
+        {
+          "from": 6,
+          "to": 6,
+          "text": "底层 FileOutputStream 打开或创建 abc.txt，这一步已经确定输出位置。"
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "text": "外层 bufOut 持有缓冲区。之后通过它写字节，避免绕过缓冲。"
+        },
+        {
+          "from": 8,
+          "to": 10,
+          "text": "每次把 i 的低八位交给 bufOut。26 个字节没有填满默认缓冲区，写完循环时它们仍可留在内存中。"
+        },
+        {
+          "from": 12,
+          "to": 12,
+          "text": "close() 会先刷新缓冲区，再关闭底层流。P25 的 flush() 也能提前送出数据，但之后仍可继续写。"
+        },
+        {
+          "from": 13,
+          "to": 13,
+          "text": "原文再关一次 out。前一行已经关闭底层文件流，因此这一行可以省去。"
+        }
+      ],
+      "pitfall": "只关闭 out 不会替 bufOut 刷新尚未送出的字节。应当从外层关闭。",
+      "relatedFiles": [],
+      "relatedIds": [
+        "ch08-p024",
+        "ch08-p026"
+      ],
+      "kind": "runnable",
+      "gui": false,
+      "deterministic": false,
+      "sourceNote": "8、输入输出流.pdf · P27",
+      "original": "import java.io.*;\npublic class FileOutput\n{\n    public static void main(String[] args) throws IOException\n    {\n        FileOutputStream out = new FileOutputStream(\"abc.txt\");\n        BufferedOutputStream bufOut = new BufferedOutputStream(out);\n        for(int i = 'a'; i <= 'z'; i++)\n        {\n            bufOut.write(i);\n        }\n        bufOut.close();\n        out.close();\n    }\n}",
+      "output": "实测：控制台无输出。abc.txt 共 26 字节，末尾无换行：\nabcdefghijklmnopqrstuvwxyz"
+    }
+  ]
+}

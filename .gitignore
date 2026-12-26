@@ -1,0 +1,10 @@
+.build/
+/.ai-settings.json
+.DS_Store
+Thumbs.db
+desktop.ini
+*.class
+node_modules/
+
+/workspace/*
+!/workspace/PPT示例/
